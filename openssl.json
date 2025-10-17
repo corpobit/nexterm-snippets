@@ -1,0 +1,359 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Certificate Management",
+            "description": "Commands for creating, managing, and converting certificates"
+        },
+        {
+            "name": "Key Management",
+            "description": "Commands for generating and managing cryptographic keys"
+        },
+        {
+            "name": "CSR Management",
+            "description": "Commands for creating and handling Certificate Signing Requests"
+        },
+        {
+            "name": "Encryption and Decryption",
+            "description": "Commands for encrypting and decrypting data"
+        },
+        {
+            "name": "Verification and Inspection",
+            "description": "Commands for verifying and inspecting certificates and keys"
+        },
+        {
+            "name": "Hashing and Digests",
+            "description": "Commands for generating hashes and message digests"
+        },
+        {
+            "name": "SSL/TLS Operations",
+            "description": "Commands for SSL/TLS protocol operations and testing"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Generate Self-Signed Certificate",
+            "command": "openssl req -x509 -newkey rsa:{key_bits} -nodes -keyout {key_file} -out {cert_file} -days {validity_days}",
+            "description": "Generates a self-signed certificate with a new private key",
+            "groupName": "Certificate Management",
+            "variables": [
+                {
+                    "name": "key_bits",
+                    "description": "RSA key size in bits",
+                    "default": "2048"
+                },
+                {
+                    "name": "key_file",
+                    "description": "Output file for private key",
+                    "default": "key.pem"
+                },
+                {
+                    "name": "cert_file",
+                    "description": "Output file for certificate",
+                    "default": "cert.pem"
+                },
+                {
+                    "name": "validity_days",
+                    "description": "Number of days the certificate is valid",
+                    "default": "365"
+                }
+            ]
+        },
+        {
+            "name": "Convert PEM to DER",
+            "command": "openssl x509 -outform der -in {pem_file} -out {der_file}",
+            "description": "Converts a PEM certificate to DER format",
+            "groupName": "Certificate Management",
+            "variables": [
+                {
+                    "name": "pem_file",
+                    "description": "Input PEM certificate file",
+                    "default": "cert.pem"
+                },
+                {
+                    "name": "der_file",
+                    "description": "Output DER certificate file",
+                    "default": "cert.der"
+                }
+            ]
+        },
+        {
+            "name": "Convert DER to PEM",
+            "command": "openssl x509 -inform der -in {der_file} -out {pem_file}",
+            "description": "Converts a DER certificate to PEM format",
+            "groupName": "Certificate Management",
+            "variables": [
+                {
+                    "name": "der_file",
+                    "description": "Input DER certificate file",
+                    "default": "cert.der"
+                },
+                {
+                    "name": "pem_file",
+                    "description": "Output PEM certificate file",
+                    "default": "cert.pem"
+                }
+            ]
+        },
+        {
+            "name": "Generate RSA Private Key",
+            "command": "openssl genrsa -out {key_file} {key_bits}",
+            "description": "Generates an RSA private key",
+            "groupName": "Key Management",
+            "variables": [
+                {
+                    "name": "key_file",
+                    "description": "Output file for private key",
+                    "default": "key.pem"
+                },
+                {
+                    "name": "key_bits",
+                    "description": "RSA key size in bits",
+                    "default": "2048"
+                }
+            ]
+        },
+        {
+            "name": "Generate ECDSA Private Key",
+            "command": "openssl ecparam -genkey -name {curve_name} -out {key_file}",
+            "description": "Generates an ECDSA private key with specified curve",
+            "groupName": "Key Management",
+            "variables": [
+                {
+                    "name": "curve_name",
+                    "description": "Elliptic curve name (e.g., secp256r1)",
+                    "default": "secp256r1"
+                },
+                {
+                    "name": "key_file",
+                    "description": "Output file for private key",
+                    "default": "eckey.pem"
+                }
+            ]
+        },
+        {
+            "name": "Extract Public Key from Private Key",
+            "command": "openssl rsa -in {key_file} -pubout -out {pubkey_file}",
+            "description": "Extracts the public key from an RSA private key",
+            "groupName": "Key Management",
+            "variables": [
+                {
+                    "name": "key_file",
+                    "description": "Input private key file",
+                    "default": "key.pem"
+                },
+                {
+                    "name": "pubkey_file",
+                    "description": "Output public key file",
+                    "default": "pubkey.pem"
+                }
+            ]
+        },
+        {
+            "name": "Generate CSR",
+            "command": "openssl req -new -key {key_file} -out {csr_file}",
+            "description": "Generates a Certificate Signing Request",
+            "groupName": "CSR Management",
+            "variables": [
+                {
+                    "name": "key_file",
+                    "description": "Input private key file",
+                    "default": "key.pem"
+                },
+                {
+                    "name": "csr_file",
+                    "description": "Output CSR file",
+                    "default": "cert.csr"
+                }
+            ]
+        },
+        {
+            "name": "Sign CSR with CA",
+            "command": "openssl x509 -req -in {csr_file} -CA {ca_cert} -CAkey {ca_key} -CAcreateserial -out {cert_file} -days {validity_days}",
+            "description": "Signs a CSR with a CA certificate and key",
+            "groupName": "CSR Management",
+            "variables": [
+                {
+                    "name": "csr_file",
+                    "description": "Input CSR file",
+                    "default": "cert.csr"
+                },
+                {
+                    "name": "ca_cert",
+                    "description": "CA certificate file",
+                    "default": "ca.pem"
+                },
+                {
+                    "name": "ca_key",
+                    "description": "CA private key file",
+                    "default": "cakey.pem"
+                },
+                {
+                    "name": "cert_file",
+                    "description": "Output signed certificate file",
+                    "default": "cert.pem"
+                },
+                {
+                    "name": "validity_days",
+                    "description": "Number of days the certificate is valid",
+                    "default": "365"
+                }
+            ]
+        },
+        {
+            "name": "Encrypt File with AES",
+            "command": "openssl enc -aes-256-cbc -in {input_file} -out {output_file}",
+            "description": "Encrypts a file using AES-256-CBC",
+            "groupName": "Encryption and Decryption",
+            "variables": [
+                {
+                    "name": "input_file",
+                    "description": "Input file to encrypt",
+                    "default": "input.txt"
+                },
+                {
+                    "name": "output_file",
+                    "description": "Output encrypted file",
+                    "default": "output.enc"
+                }
+            ]
+        },
+        {
+            "name": "Decrypt File with AES",
+            "command": "openssl enc -aes-256-cbc -d -in {input_file} -out {output_file}",
+            "description": "Decrypts a file encrypted with AES-256-CBC",
+            "groupName": "Encryption and Decryption",
+            "variables": [
+                {
+                    "name": "input_file",
+                    "description": "Input encrypted file",
+                    "default": "input.enc"
+                },
+                {
+                    "name": "output_file",
+                    "description": "Output decrypted file",
+                    "default": "output.txt"
+                }
+            ]
+        },
+        {
+            "name": "Verify Certificate",
+            "command": "openssl verify -CAfile {ca_cert} {cert_file}",
+            "description": "Verifies a certificate against a CA certificate",
+            "groupName": "Verification and Inspection",
+            "variables": [
+                {
+                    "name": "ca_cert",
+                    "description": "CA certificate file",
+                    "default": "ca.pem"
+                },
+                {
+                    "name": "cert_file",
+                    "description": "Certificate file to verify",
+                    "default": "cert.pem"
+                }
+            ]
+        },
+        {
+            "name": "Inspect Certificate",
+            "command": "openssl x509 -in {cert_file} -text -noout",
+            "description": "Displays detailed information about a certificate",
+            "groupName": "Verification and Inspection",
+            "variables": [
+                {
+                    "name": "cert_file",
+                    "description": "Certificate file to inspect",
+                    "default": "cert.pem"
+                }
+            ]
+        },
+        {
+            "name": "Inspect CSR",
+            "command": "openssl req -in {csr_file} -text -noout",
+            "description": "Displays detailed information about a CSR",
+            "groupName": "Verification and Inspection",
+            "variables": [
+                {
+                    "name": "csr_file",
+                    "description": "CSR file to inspect",
+                    "default": "cert.csr"
+                }
+            ]
+        },
+        {
+            "name": "Inspect Private Key",
+            "command": "openssl rsa -in {key_file} -text -noout",
+            "description": "Displays detailed information about an RSA private key",
+            "groupName": "Verification and Inspection",
+            "variables": [
+                {
+                    "name": "key_file",
+                    "description": "Private key file to inspect",
+                    "default": "key.pem"
+                }
+            ]
+        },
+        {
+            "name": "Generate SHA-256 Hash",
+            "command": "openssl dgst -sha256 {file}",
+            "description": "Generates a SHA-256 hash of a file",
+            "groupName": "Hashing and Digests",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "File to hash",
+                    "default": "input.txt"
+                }
+            ]
+        },
+        {
+            "name": "Generate MD5 Hash",
+            "command": "openssl dgst -md5 {file}",
+            "description": "Generates an MD5 hash of a file",
+            "groupName": "Hashing and Digests",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "File to hash",
+                    "default": "input.txt"
+                }
+            ]
+        },
+        {
+            "name": "Test SSL/TLS Connection",
+            "command": "openssl s_client -connect {host}:{port}",
+            "description": "Tests an SSL/TLS connection to a server",
+            "groupName": "SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Hostname or IP address of the server",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Port number for the connection",
+                    "default": "443"
+                }
+            ]
+        },
+        {
+            "name": "Generate Diffie-Hellman Parameters",
+            "command": "openssl dhparam -out {dh_file} {key_bits}",
+            "description": "Generates Diffie-Hellman parameters",
+            "groupName": "SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "dh_file",
+                    "description": "Output file for DH parameters",
+                    "default": "dhparam.pem"
+                },
+                {
+                    "name": "key_bits",
+                    "description": "Key size in bits",
+                    "default": "2048"
+                }
+            ]
+        }
+    ]
+}

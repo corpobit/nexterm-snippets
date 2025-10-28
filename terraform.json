@@ -1,0 +1,555 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Terraform Initialization",
+            "description": "Commands for initializing Terraform projects and backends"
+        },
+        {
+            "name": "Terraform Planning",
+            "description": "Commands for creating and reviewing Terraform plans"
+        },
+        {
+            "name": "Terraform Apply and Destroy",
+            "description": "Commands for applying and destroying Terraform configurations"
+        },
+        {
+            "name": "Terraform State Management",
+            "description": "Commands for managing Terraform state files"
+        },
+        {
+            "name": "Terraform Workspace Management",
+            "description": "Commands for managing Terraform workspaces"
+        },
+        {
+            "name": "Terraform Import and Refresh",
+            "description": "Commands for importing existing resources and refreshing state"
+        },
+        {
+            "name": "Terraform Validation and Formatting",
+            "description": "Commands for validating and formatting Terraform configurations"
+        },
+        {
+            "name": "Terraform Output and Inspection",
+            "description": "Commands for viewing outputs and inspecting resources"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Initialize Terraform",
+            "command": "terraform init",
+            "description": "Initializes a Terraform working directory",
+            "groupName": "Terraform Initialization",
+            "variables": []
+        },
+        {
+            "name": "Initialize with Backend",
+            "command": "terraform init -backend-config={backend_config}",
+            "description": "Initializes Terraform with backend configuration",
+            "groupName": "Terraform Initialization",
+            "variables": [
+                {
+                    "name": "backend_config",
+                    "description": "Backend configuration file or parameters",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Initialize with Upgrade",
+            "command": "terraform init -upgrade",
+            "description": "Upgrades provider and module versions during initialization",
+            "groupName": "Terraform Initialization",
+            "variables": []
+        },
+        {
+            "name": "Initialize Specific Module",
+            "command": "terraform init -target={module_name}",
+            "description": "Initializes a specific module",
+            "groupName": "Terraform Initialization",
+            "variables": [
+                {
+                    "name": "module_name",
+                    "description": "Name of the module to initialize",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Plan",
+            "command": "terraform plan",
+            "description": "Creates an execution plan",
+            "groupName": "Terraform Planning",
+            "variables": []
+        },
+        {
+            "name": "Create Plan with Output File",
+            "command": "terraform plan -out={plan_file}",
+            "description": "Creates a plan and saves it to a file",
+            "groupName": "Terraform Planning",
+            "variables": [
+                {
+                    "name": "plan_file",
+                    "description": "Name of the plan file",
+                    "default": "plan.tfplan"
+                }
+            ]
+        },
+        {
+            "name": "Create Plan for Specific Resource",
+            "command": "terraform plan -target={resource_address}",
+            "description": "Creates a plan for a specific resource",
+            "groupName": "Terraform Planning",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource (e.g., aws_instance.example)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Plan with Variables",
+            "command": "terraform plan -var={var_name}={var_value}",
+            "description": "Creates a plan with specific variable values",
+            "groupName": "Terraform Planning",
+            "variables": [
+                {
+                    "name": "var_name",
+                    "description": "Name of the variable",
+                    "default": ""
+                },
+                {
+                    "name": "var_value",
+                    "description": "Value of the variable",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Plan with Variable File",
+            "command": "terraform plan -var-file={var_file}",
+            "description": "Creates a plan using variables from a file",
+            "groupName": "Terraform Planning",
+            "variables": [
+                {
+                    "name": "var_file",
+                    "description": "Path to the variable file",
+                    "default": "terraform.tfvars"
+                }
+            ]
+        },
+        {
+            "name": "Create Plan with Destroy",
+            "command": "terraform plan -destroy",
+            "description": "Creates a plan to destroy all resources",
+            "groupName": "Terraform Planning",
+            "variables": []
+        },
+        {
+            "name": "Apply Configuration",
+            "command": "terraform apply",
+            "description": "Applies the Terraform configuration",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": []
+        },
+        {
+            "name": "Apply with Auto-approve",
+            "command": "terraform apply -auto-approve",
+            "description": "Applies configuration without confirmation prompt",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": []
+        },
+        {
+            "name": "Apply Plan File",
+            "command": "terraform apply {plan_file}",
+            "description": "Applies a previously created plan file",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": [
+                {
+                    "name": "plan_file",
+                    "description": "Name of the plan file",
+                    "default": "plan.tfplan"
+                }
+            ]
+        },
+        {
+            "name": "Apply Specific Resource",
+            "command": "terraform apply -target={resource_address}",
+            "description": "Applies changes to a specific resource",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Apply with Parallelism",
+            "command": "terraform apply -parallelism={parallelism}",
+            "description": "Applies configuration with limited parallelism",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": [
+                {
+                    "name": "parallelism",
+                    "description": "Number of parallel operations",
+                    "default": "10"
+                }
+            ]
+        },
+        {
+            "name": "Destroy Infrastructure",
+            "command": "terraform destroy",
+            "description": "Destroys all resources managed by Terraform",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": []
+        },
+        {
+            "name": "Destroy with Auto-approve",
+            "command": "terraform destroy -auto-approve",
+            "description": "Destroys infrastructure without confirmation prompt",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": []
+        },
+        {
+            "name": "Destroy Specific Resource",
+            "command": "terraform destroy -target={resource_address}",
+            "description": "Destroys a specific resource",
+            "groupName": "Terraform Apply and Destroy",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource to destroy",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show State",
+            "command": "terraform show",
+            "description": "Shows the current state",
+            "groupName": "Terraform State Management",
+            "variables": []
+        },
+        {
+            "name": "Show State File",
+            "command": "terraform show {state_file}",
+            "description": "Shows the state from a specific state file",
+            "groupName": "Terraform State Management",
+            "variables": [
+                {
+                    "name": "state_file",
+                    "description": "Path to the state file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Resources in State",
+            "command": "terraform state list",
+            "description": "Lists all resources in the state",
+            "groupName": "Terraform State Management",
+            "variables": []
+        },
+        {
+            "name": "Show Resource Details",
+            "command": "terraform state show {resource_address}",
+            "description": "Shows details of a specific resource in state",
+            "groupName": "Terraform State Management",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove Resource from State",
+            "command": "terraform state rm {resource_address}",
+            "description": "Removes a resource from the state without destroying it",
+            "groupName": "Terraform State Management",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Move Resource in State",
+            "command": "terraform state mv {source_address} {destination_address}",
+            "description": "Moves a resource to a different address in state",
+            "groupName": "Terraform State Management",
+            "variables": [
+                {
+                    "name": "source_address",
+                    "description": "Current address of the resource",
+                    "default": ""
+                },
+                {
+                    "name": "destination_address",
+                    "description": "New address for the resource",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Pull State from Backend",
+            "command": "terraform state pull",
+            "description": "Pulls the current state from the backend",
+            "groupName": "Terraform State Management",
+            "variables": []
+        },
+        {
+            "name": "Push State to Backend",
+            "command": "terraform state push {state_file}",
+            "description": "Pushes a state file to the backend",
+            "groupName": "Terraform State Management",
+            "variables": [
+                {
+                    "name": "state_file",
+                    "description": "Path to the state file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Workspaces",
+            "command": "terraform workspace list",
+            "description": "Lists all available workspaces",
+            "groupName": "Terraform Workspace Management",
+            "variables": []
+        },
+        {
+            "name": "Show Current Workspace",
+            "command": "terraform workspace show",
+            "description": "Shows the current workspace",
+            "groupName": "Terraform Workspace Management",
+            "variables": []
+        },
+        {
+            "name": "Create New Workspace",
+            "command": "terraform workspace new {workspace_name}",
+            "description": "Creates a new workspace",
+            "groupName": "Terraform Workspace Management",
+            "variables": [
+                {
+                    "name": "workspace_name",
+                    "description": "Name of the new workspace",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Select Workspace",
+            "command": "terraform workspace select {workspace_name}",
+            "description": "Switches to a different workspace",
+            "groupName": "Terraform Workspace Management",
+            "variables": [
+                {
+                    "name": "workspace_name",
+                    "description": "Name of the workspace to select",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Workspace",
+            "command": "terraform workspace delete {workspace_name}",
+            "description": "Deletes a workspace",
+            "groupName": "Terraform Workspace Management",
+            "variables": [
+                {
+                    "name": "workspace_name",
+                    "description": "Name of the workspace to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Import Resource",
+            "command": "terraform import {resource_address} {resource_id}",
+            "description": "Imports an existing resource into Terraform state",
+            "groupName": "Terraform Import and Refresh",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource in configuration",
+                    "default": ""
+                },
+                {
+                    "name": "resource_id",
+                    "description": "ID of the existing resource",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Refresh State",
+            "command": "terraform refresh",
+            "description": "Refreshes the state file against real resources",
+            "groupName": "Terraform Import and Refresh",
+            "variables": []
+        },
+        {
+            "name": "Refresh Specific Resource",
+            "command": "terraform refresh -target={resource_address}",
+            "description": "Refreshes a specific resource in state",
+            "groupName": "Terraform Import and Refresh",
+            "variables": [
+                {
+                    "name": "resource_address",
+                    "description": "Address of the resource to refresh",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Validate Configuration",
+            "command": "terraform validate",
+            "description": "Validates the Terraform configuration",
+            "groupName": "Terraform Validation and Formatting",
+            "variables": []
+        },
+        {
+            "name": "Format Configuration",
+            "command": "terraform fmt",
+            "description": "Formats Terraform configuration files",
+            "groupName": "Terraform Validation and Formatting",
+            "variables": []
+        },
+        {
+            "name": "Format and Check",
+            "command": "terraform fmt -check",
+            "description": "Checks if files are properly formatted",
+            "groupName": "Terraform Validation and Formatting",
+            "variables": []
+        },
+        {
+            "name": "Format Recursively",
+            "command": "terraform fmt -recursive",
+            "description": "Formats all configuration files recursively",
+            "groupName": "Terraform Validation and Formatting",
+            "variables": []
+        },
+        {
+            "name": "Format Specific Directory",
+            "command": "terraform fmt {directory}",
+            "description": "Formats configuration files in a specific directory",
+            "groupName": "Terraform Validation and Formatting",
+            "variables": [
+                {
+                    "name": "directory",
+                    "description": "Directory to format",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Outputs",
+            "command": "terraform output",
+            "description": "Shows all output values",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Show Specific Output",
+            "command": "terraform output {output_name}",
+            "description": "Shows a specific output value",
+            "groupName": "Terraform Output and Inspection",
+            "variables": [
+                {
+                    "name": "output_name",
+                    "description": "Name of the output",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Output as JSON",
+            "command": "terraform output -json",
+            "description": "Shows outputs in JSON format",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Show Output as Raw",
+            "command": "terraform output -raw {output_name}",
+            "description": "Shows output value without quotes",
+            "groupName": "Terraform Output and Inspection",
+            "variables": [
+                {
+                    "name": "output_name",
+                    "description": "Name of the output",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Graph Dependencies",
+            "command": "terraform graph",
+            "description": "Creates a visual representation of the configuration",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Graph with Plan",
+            "command": "terraform graph -plan={plan_file}",
+            "description": "Creates a graph from a plan file",
+            "groupName": "Terraform Output and Inspection",
+            "variables": [
+                {
+                    "name": "plan_file",
+                    "description": "Path to the plan file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Providers",
+            "command": "terraform providers",
+            "description": "Shows information about providers used in the configuration",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Show Modules",
+            "command": "terraform providers schema",
+            "description": "Shows the schema for all providers",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Get Modules",
+            "command": "terraform get",
+            "description": "Downloads and updates modules",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Get Modules with Update",
+            "command": "terraform get -update",
+            "description": "Downloads and updates modules to latest versions",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Version Information",
+            "command": "terraform version",
+            "description": "Shows Terraform version information",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        },
+        {
+            "name": "Console Mode",
+            "command": "terraform console",
+            "description": "Opens an interactive console for evaluating expressions",
+            "groupName": "Terraform Output and Inspection",
+            "variables": []
+        }
+    ]
+}

@@ -1,0 +1,637 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Nginx Service Management",
+            "description": "Commands for managing Nginx service and processes"
+        },
+        {
+            "name": "Nginx Configuration Management",
+            "description": "Commands for managing Nginx configuration files"
+        },
+        {
+            "name": "Nginx Log Management",
+            "description": "Commands for viewing and managing Nginx logs"
+        },
+        {
+            "name": "Nginx SSL/TLS Management",
+            "description": "Commands for managing SSL certificates and HTTPS"
+        },
+        {
+            "name": "Nginx Testing and Validation",
+            "description": "Commands for testing Nginx configuration and functionality"
+        },
+        {
+            "name": "Nginx Performance Monitoring",
+            "description": "Commands for monitoring Nginx performance and statistics"
+        },
+        {
+            "name": "Nginx Module Management",
+            "description": "Commands for managing Nginx modules and extensions"
+        },
+        {
+            "name": "Nginx Virtual Host Management",
+            "description": "Commands for managing virtual hosts and server blocks"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Start Nginx",
+            "command": "sudo systemctl start nginx",
+            "description": "Starts the Nginx service",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Stop Nginx",
+            "command": "sudo systemctl stop nginx",
+            "description": "Stops the Nginx service",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Restart Nginx",
+            "command": "sudo systemctl restart nginx",
+            "description": "Restarts the Nginx service",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Reload Nginx",
+            "command": "sudo systemctl reload nginx",
+            "description": "Reloads Nginx configuration without stopping the service",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Enable Nginx",
+            "command": "sudo systemctl enable nginx",
+            "description": "Enables Nginx to start on boot",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Disable Nginx",
+            "command": "sudo systemctl disable nginx",
+            "description": "Disables Nginx from starting on boot",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Check Nginx Status",
+            "command": "sudo systemctl status nginx",
+            "description": "Shows the status of the Nginx service",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Check Nginx Process",
+            "command": "ps aux | grep nginx",
+            "description": "Shows running Nginx processes",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Kill Nginx Process",
+            "command": "sudo pkill nginx",
+            "description": "Kills all Nginx processes",
+            "groupName": "Nginx Service Management",
+            "variables": []
+        },
+        {
+            "name": "Test Configuration",
+            "command": "sudo nginx -t",
+            "description": "Tests Nginx configuration for syntax errors",
+            "groupName": "Nginx Configuration Management",
+            "variables": []
+        },
+        {
+            "name": "Test Configuration with Specific File",
+            "command": "sudo nginx -t -c {config_file}",
+            "description": "Tests a specific Nginx configuration file",
+            "groupName": "Nginx Configuration Management",
+            "variables": [
+                {
+                    "name": "config_file",
+                    "description": "Path to the configuration file",
+                    "default": "/etc/nginx/nginx.conf"
+                }
+            ]
+        },
+        {
+            "name": "Show Configuration Test",
+            "command": "sudo nginx -T",
+            "description": "Shows the configuration and tests it",
+            "groupName": "Nginx Configuration Management",
+            "variables": []
+        },
+        {
+            "name": "Show Nginx Version",
+            "command": "nginx -v",
+            "description": "Shows Nginx version information",
+            "groupName": "Nginx Configuration Management",
+            "variables": []
+        },
+        {
+            "name": "Show Nginx Version and Configuration",
+            "command": "nginx -V",
+            "description": "Shows Nginx version and configuration arguments",
+            "groupName": "Nginx Configuration Management",
+            "variables": []
+        },
+        {
+            "name": "Show Configuration Path",
+            "command": "nginx -p {prefix}",
+            "description": "Sets the prefix path for Nginx",
+            "groupName": "Nginx Configuration Management",
+            "variables": [
+                {
+                    "name": "prefix",
+                    "description": "Prefix path",
+                    "default": "/etc/nginx"
+                }
+            ]
+        },
+        {
+            "name": "Show Error Log Path",
+            "command": "nginx -e {error_log}",
+            "description": "Sets the error log path",
+            "groupName": "Nginx Configuration Management",
+            "variables": [
+                {
+                    "name": "error_log",
+                    "description": "Error log file path",
+                    "default": "/var/log/nginx/error.log"
+                }
+            ]
+        },
+        {
+            "name": "View Access Logs",
+            "command": "sudo tail -f /var/log/nginx/access.log",
+            "description": "Views Nginx access logs in real-time",
+            "groupName": "Nginx Log Management",
+            "variables": []
+        },
+        {
+            "name": "View Error Logs",
+            "command": "sudo tail -f /var/log/nginx/error.log",
+            "description": "Views Nginx error logs in real-time",
+            "groupName": "Nginx Log Management",
+            "variables": []
+        },
+        {
+            "name": "View Access Logs with Timestamps",
+            "command": "sudo tail -f /var/log/nginx/access.log | while read line; do echo \"$(date): $line\"; done",
+            "description": "Views access logs with timestamps",
+            "groupName": "Nginx Log Management",
+            "variables": []
+        },
+        {
+            "name": "Search Access Logs",
+            "command": "sudo grep {search_term} /var/log/nginx/access.log",
+            "description": "Searches for specific terms in access logs",
+            "groupName": "Nginx Log Management",
+            "variables": [
+                {
+                    "name": "search_term",
+                    "description": "Term to search for",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Search Error Logs",
+            "command": "sudo grep {search_term} /var/log/nginx/error.log",
+            "description": "Searches for specific terms in error logs",
+            "groupName": "Nginx Log Management",
+            "variables": [
+                {
+                    "name": "search_term",
+                    "description": "Term to search for",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "View Logs by Date",
+            "command": "sudo grep \"{date}\" /var/log/nginx/access.log",
+            "description": "Views logs for a specific date",
+            "groupName": "Nginx Log Management",
+            "variables": [
+                {
+                    "name": "date",
+                    "description": "Date to search for (e.g., 2024-01-15)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Rotate Logs",
+            "command": "sudo logrotate -f /etc/logrotate.d/nginx",
+            "description": "Forces log rotation for Nginx logs",
+            "groupName": "Nginx Log Management",
+            "variables": []
+        },
+        {
+            "name": "Clear Access Logs",
+            "command": "sudo truncate -s 0 /var/log/nginx/access.log",
+            "description": "Clears access logs",
+            "groupName": "Nginx Log Management",
+            "variables": []
+        },
+        {
+            "name": "Clear Error Logs",
+            "command": "sudo truncate -s 0 /var/log/nginx/error.log",
+            "description": "Clears error logs",
+            "groupName": "Nginx Log Management",
+            "variables": []
+        },
+        {
+            "name": "Generate SSL Certificate",
+            "command": "sudo openssl req -x509 -nodes -days {days} -newkey rsa:2048 -keyout {key_file} -out {cert_file}",
+            "description": "Generates a self-signed SSL certificate",
+            "groupName": "Nginx SSL/TLS Management",
+            "variables": [
+                {
+                    "name": "days",
+                    "description": "Certificate validity in days",
+                    "default": "365"
+                },
+                {
+                    "name": "key_file",
+                    "description": "Private key file path",
+                    "default": "/etc/nginx/ssl/private.key"
+                },
+                {
+                    "name": "cert_file",
+                    "description": "Certificate file path",
+                    "default": "/etc/nginx/ssl/certificate.crt"
+                }
+            ]
+        },
+        {
+            "name": "Generate SSL Certificate with Subject",
+            "command": "sudo openssl req -x509 -nodes -days {days} -newkey rsa:2048 -keyout {key_file} -out {cert_file} -subj \"/C={country}/ST={state}/L={city}/O={organization}/CN={domain}\"",
+            "description": "Generates SSL certificate with specific subject information",
+            "groupName": "Nginx SSL/TLS Management",
+            "variables": [
+                {
+                    "name": "days",
+                    "description": "Certificate validity in days",
+                    "default": "365"
+                },
+                {
+                    "name": "key_file",
+                    "description": "Private key file path",
+                    "default": "/etc/nginx/ssl/private.key"
+                },
+                {
+                    "name": "cert_file",
+                    "description": "Certificate file path",
+                    "default": "/etc/nginx/ssl/certificate.crt"
+                },
+                {
+                    "name": "country",
+                    "description": "Country code (e.g., US)",
+                    "default": "US"
+                },
+                {
+                    "name": "state",
+                    "description": "State or province",
+                    "default": "CA"
+                },
+                {
+                    "name": "city",
+                    "description": "City name",
+                    "default": "San Francisco"
+                },
+                {
+                    "name": "organization",
+                    "description": "Organization name",
+                    "default": "My Company"
+                },
+                {
+                    "name": "domain",
+                    "description": "Domain name",
+                    "default": "example.com"
+                }
+            ]
+        },
+        {
+            "name": "Check SSL Certificate",
+            "command": "openssl x509 -in {cert_file} -text -noout",
+            "description": "Displays SSL certificate information",
+            "groupName": "Nginx SSL/TLS Management",
+            "variables": [
+                {
+                    "name": "cert_file",
+                    "description": "Certificate file path",
+                    "default": "/etc/nginx/ssl/certificate.crt"
+                }
+            ]
+        },
+        {
+            "name": "Test SSL Connection",
+            "command": "openssl s_client -connect {domain}:{port}",
+            "description": "Tests SSL connection to a domain",
+            "groupName": "Nginx SSL/TLS Management",
+            "variables": [
+                {
+                    "name": "domain",
+                    "description": "Domain name",
+                    "default": "example.com"
+                },
+                {
+                    "name": "port",
+                    "description": "Port number",
+                    "default": "443"
+                }
+            ]
+        },
+        {
+            "name": "Check SSL Certificate Expiry",
+            "command": "openssl x509 -in {cert_file} -noout -dates",
+            "description": "Shows SSL certificate expiry dates",
+            "groupName": "Nginx SSL/TLS Management",
+            "variables": [
+                {
+                    "name": "cert_file",
+                    "description": "Certificate file path",
+                    "default": "/etc/nginx/ssl/certificate.crt"
+                }
+            ]
+        },
+        {
+            "name": "Test Nginx Configuration",
+            "command": "curl -I http://{domain}",
+            "description": "Tests Nginx response with HTTP headers",
+            "groupName": "Nginx Testing and Validation",
+            "variables": [
+                {
+                    "name": "domain",
+                    "description": "Domain name or IP address",
+                    "default": "localhost"
+                }
+            ]
+        },
+        {
+            "name": "Test HTTPS Configuration",
+            "command": "curl -I https://{domain}",
+            "description": "Tests HTTPS response with HTTP headers",
+            "groupName": "Nginx Testing and Validation",
+            "variables": [
+                {
+                    "name": "domain",
+                    "description": "Domain name or IP address",
+                    "default": "localhost"
+                }
+            ]
+        },
+        {
+            "name": "Test Specific URL",
+            "command": "curl -v http://{domain}{path}",
+            "description": "Tests a specific URL with verbose output",
+            "groupName": "Nginx Testing and Validation",
+            "variables": [
+                {
+                    "name": "domain",
+                    "description": "Domain name or IP address",
+                    "default": "localhost"
+                },
+                {
+                    "name": "path",
+                    "description": "URL path to test",
+                    "default": "/"
+                }
+            ]
+        },
+        {
+            "name": "Test with Custom Headers",
+            "command": "curl -H \"{header_name}: {header_value}\" http://{domain}",
+            "description": "Tests Nginx with custom headers",
+            "groupName": "Nginx Testing and Validation",
+            "variables": [
+                {
+                    "name": "header_name",
+                    "description": "Header name",
+                    "default": "User-Agent"
+                },
+                {
+                    "name": "header_value",
+                    "description": "Header value",
+                    "default": "TestBot/1.0"
+                },
+                {
+                    "name": "domain",
+                    "description": "Domain name or IP address",
+                    "default": "localhost"
+                }
+            ]
+        },
+        {
+            "name": "Test Load Balancing",
+            "command": "for i in {1..10}; do curl -s http://{domain} | head -1; done",
+            "description": "Tests load balancing by making multiple requests",
+            "groupName": "Nginx Testing and Validation",
+            "variables": [
+                {
+                    "name": "domain",
+                    "description": "Domain name or IP address",
+                    "default": "localhost"
+                }
+            ]
+        },
+        {
+            "name": "Check Nginx Status Page",
+            "command": "curl http://{domain}/nginx_status",
+            "description": "Checks Nginx status page if enabled",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": [
+                {
+                    "name": "domain",
+                    "description": "Domain name or IP address",
+                    "default": "localhost"
+                }
+            ]
+        },
+        {
+            "name": "Monitor Active Connections",
+            "command": "watch -n 1 'netstat -an | grep :80 | wc -l'",
+            "description": "Monitors active connections on port 80",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Monitor Active Connections (HTTPS)",
+            "command": "watch -n 1 'netstat -an | grep :443 | wc -l'",
+            "description": "Monitors active connections on port 443",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Check Nginx Memory Usage",
+            "command": "ps aux | grep nginx | awk '{sum+=$6} END {print \"Total Memory Usage: \" sum/1024 \" MB\"}'",
+            "description": "Shows total memory usage of Nginx processes",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Check Nginx CPU Usage",
+            "command": "top -p $(pgrep nginx | tr '\\n' ',' | sed 's/,$//')",
+            "description": "Shows CPU usage of Nginx processes",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Monitor Request Rate",
+            "command": "tail -f /var/log/nginx/access.log | awk '{print $4}' | cut -d: -f2,3,4 | uniq -c",
+            "description": "Monitors request rate by minute",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Show Top IP Addresses",
+            "command": "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -10",
+            "description": "Shows top 10 IP addresses by request count",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Show Top URLs",
+            "command": "awk '{print $7}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -10",
+            "description": "Shows top 10 URLs by request count",
+            "groupName": "Nginx Performance Monitoring",
+            "variables": []
+        },
+        {
+            "name": "List Installed Modules",
+            "command": "nginx -V 2>&1 | grep -o 'with-[^\\s]*'",
+            "description": "Lists installed Nginx modules",
+            "groupName": "Nginx Module Management",
+            "variables": []
+        },
+        {
+            "name": "Check Module Availability",
+            "command": "nginx -V 2>&1 | grep -o 'without-[^\\s]*'",
+            "description": "Lists modules that were compiled out",
+            "groupName": "Nginx Module Management",
+            "variables": []
+        },
+        {
+            "name": "Test Module Configuration",
+            "command": "nginx -t -c {config_file}",
+            "description": "Tests configuration with specific modules",
+            "groupName": "Nginx Module Management",
+            "variables": [
+                {
+                    "name": "config_file",
+                    "description": "Configuration file path",
+                    "default": "/etc/nginx/nginx.conf"
+                }
+            ]
+        },
+        {
+            "name": "Create Virtual Host Directory",
+            "command": "sudo mkdir -p /etc/nginx/sites-available /etc/nginx/sites-enabled",
+            "description": "Creates directories for virtual host configurations",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": []
+        },
+        {
+            "name": "Enable Virtual Host",
+            "command": "sudo ln -s /etc/nginx/sites-available/{site_name} /etc/nginx/sites-enabled/",
+            "description": "Enables a virtual host by creating a symbolic link",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": [
+                {
+                    "name": "site_name",
+                    "description": "Name of the site configuration file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Disable Virtual Host",
+            "command": "sudo rm /etc/nginx/sites-enabled/{site_name}",
+            "description": "Disables a virtual host by removing the symbolic link",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": [
+                {
+                    "name": "site_name",
+                    "description": "Name of the site configuration file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Enabled Sites",
+            "command": "ls -la /etc/nginx/sites-enabled/",
+            "description": "Lists all enabled virtual hosts",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": []
+        },
+        {
+            "name": "List Available Sites",
+            "command": "ls -la /etc/nginx/sites-available/",
+            "description": "Lists all available virtual host configurations",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": []
+        },
+        {
+            "name": "Create Basic Virtual Host",
+            "command": "sudo tee /etc/nginx/sites-available/{site_name} << 'EOF'\nserver {\n    listen 80;\n    server_name {domain};\n    root {document_root};\n    index index.html index.htm;\n    \n    location / {\n        try_files $uri $uri/ =404;\n    }\n}\nEOF",
+            "description": "Creates a basic virtual host configuration",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": [
+                {
+                    "name": "site_name",
+                    "description": "Name of the site configuration file",
+                    "default": ""
+                },
+                {
+                    "name": "domain",
+                    "description": "Domain name",
+                    "default": "example.com"
+                },
+                {
+                    "name": "document_root",
+                    "description": "Document root path",
+                    "default": "/var/www/html"
+                }
+            ]
+        },
+        {
+            "name": "Create HTTPS Virtual Host",
+            "command": "sudo tee /etc/nginx/sites-available/{site_name} << 'EOF'\nserver {\n    listen 80;\n    server_name {domain};\n    return 301 https://$server_name$request_uri;\n}\n\nserver {\n    listen 443 ssl;\n    server_name {domain};\n    root {document_root};\n    index index.html index.htm;\n    \n    ssl_certificate {cert_file};\n    ssl_certificate_key {key_file};\n    \n    location / {\n        try_files $uri $uri/ =404;\n    }\n}\nEOF",
+            "description": "Creates an HTTPS virtual host with SSL redirect",
+            "groupName": "Nginx Virtual Host Management",
+            "variables": [
+                {
+                    "name": "site_name",
+                    "description": "Name of the site configuration file",
+                    "default": ""
+                },
+                {
+                    "name": "domain",
+                    "description": "Domain name",
+                    "default": "example.com"
+                },
+                {
+                    "name": "document_root",
+                    "description": "Document root path",
+                    "default": "/var/www/html"
+                },
+                {
+                    "name": "cert_file",
+                    "description": "SSL certificate file path",
+                    "default": "/etc/nginx/ssl/certificate.crt"
+                },
+                {
+                    "name": "key_file",
+                    "description": "SSL private key file path",
+                    "default": "/etc/nginx/ssl/private.key"
+                }
+            ]
+        }
+    ]
+}

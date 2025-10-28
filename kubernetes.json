@@ -1,0 +1,748 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Kubernetes Pod Management",
+            "description": "Commands for managing Kubernetes pods"
+        },
+        {
+            "name": "Kubernetes Deployment Management",
+            "description": "Commands for managing Kubernetes deployments"
+        },
+        {
+            "name": "Kubernetes Service Management",
+            "description": "Commands for managing Kubernetes services"
+        },
+        {
+            "name": "Kubernetes Namespace Management",
+            "description": "Commands for managing Kubernetes namespaces"
+        },
+        {
+            "name": "Kubernetes ConfigMap and Secret Management",
+            "description": "Commands for managing ConfigMaps and Secrets"
+        },
+        {
+            "name": "Kubernetes Resource Inspection",
+            "description": "Commands for inspecting and debugging Kubernetes resources"
+        },
+        {
+            "name": "Kubernetes Scaling Operations",
+            "description": "Commands for scaling Kubernetes resources"
+        },
+        {
+            "name": "Kubernetes Logging and Monitoring",
+            "description": "Commands for viewing logs and monitoring resources"
+        },
+        {
+            "name": "Kubernetes Cluster Management",
+            "description": "Commands for managing Kubernetes clusters"
+        },
+        {
+            "name": "Kubernetes Resource Cleanup",
+            "description": "Commands for cleaning up Kubernetes resources"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Get All Pods",
+            "command": "kubectl get pods",
+            "description": "Lists all pods in the current namespace",
+            "groupName": "Kubernetes Pod Management",
+            "variables": []
+        },
+        {
+            "name": "Get Pods in All Namespaces",
+            "command": "kubectl get pods --all-namespaces",
+            "description": "Lists all pods across all namespaces",
+            "groupName": "Kubernetes Pod Management",
+            "variables": []
+        },
+        {
+            "name": "Get Pod Details",
+            "command": "kubectl get pod {pod_name} -o wide",
+            "description": "Shows detailed information about a specific pod",
+            "groupName": "Kubernetes Pod Management",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Describe Pod",
+            "command": "kubectl describe pod {pod_name}",
+            "description": "Shows detailed description of a pod",
+            "groupName": "Kubernetes Pod Management",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Pod",
+            "command": "kubectl delete pod {pod_name}",
+            "description": "Deletes a specific pod",
+            "groupName": "Kubernetes Pod Management",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Execute Command in Pod",
+            "command": "kubectl exec -it {pod_name} -- {command}",
+            "description": "Executes a command in a pod",
+            "groupName": "Kubernetes Pod Management",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod",
+                    "default": ""
+                },
+                {
+                    "name": "command",
+                    "description": "Command to execute",
+                    "default": "/bin/bash"
+                }
+            ]
+        },
+        {
+            "name": "Create Pod from YAML",
+            "command": "kubectl create -f {yaml_file}",
+            "description": "Creates a pod from a YAML file",
+            "groupName": "Kubernetes Pod Management",
+            "variables": [
+                {
+                    "name": "yaml_file",
+                    "description": "Path to the YAML file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Apply Pod Configuration",
+            "command": "kubectl apply -f {yaml_file}",
+            "description": "Applies pod configuration from a YAML file",
+            "groupName": "Kubernetes Pod Management",
+            "variables": [
+                {
+                    "name": "yaml_file",
+                    "description": "Path to the YAML file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Deployments",
+            "command": "kubectl get deployments",
+            "description": "Lists all deployments in the current namespace",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": []
+        },
+        {
+            "name": "Get Deployment Details",
+            "command": "kubectl get deployment {deployment_name} -o wide",
+            "description": "Shows detailed information about a deployment",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Describe Deployment",
+            "command": "kubectl describe deployment {deployment_name}",
+            "description": "Shows detailed description of a deployment",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Scale Deployment",
+            "command": "kubectl scale deployment {deployment_name} --replicas={replicas}",
+            "description": "Scales a deployment to the specified number of replicas",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                },
+                {
+                    "name": "replicas",
+                    "description": "Number of replicas",
+                    "default": "3"
+                }
+            ]
+        },
+        {
+            "name": "Rollout Status",
+            "command": "kubectl rollout status deployment/{deployment_name}",
+            "description": "Shows the rollout status of a deployment",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Rollout History",
+            "command": "kubectl rollout history deployment/{deployment_name}",
+            "description": "Shows the rollout history of a deployment",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Rollback Deployment",
+            "command": "kubectl rollout undo deployment/{deployment_name}",
+            "description": "Rolls back a deployment to the previous version",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Deployment",
+            "command": "kubectl delete deployment {deployment_name}",
+            "description": "Deletes a deployment",
+            "groupName": "Kubernetes Deployment Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Services",
+            "command": "kubectl get services",
+            "description": "Lists all services in the current namespace",
+            "groupName": "Kubernetes Service Management",
+            "variables": []
+        },
+        {
+            "name": "Get Service Details",
+            "command": "kubectl get service {service_name} -o wide",
+            "description": "Shows detailed information about a service",
+            "groupName": "Kubernetes Service Management",
+            "variables": [
+                {
+                    "name": "service_name",
+                    "description": "Name of the service",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Describe Service",
+            "command": "kubectl describe service {service_name}",
+            "description": "Shows detailed description of a service",
+            "groupName": "Kubernetes Service Management",
+            "variables": [
+                {
+                    "name": "service_name",
+                    "description": "Name of the service",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Expose Deployment as Service",
+            "command": "kubectl expose deployment {deployment_name} --port={port} --target-port={target_port} --type={service_type}",
+            "description": "Exposes a deployment as a service",
+            "groupName": "Kubernetes Service Management",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                },
+                {
+                    "name": "port",
+                    "description": "Service port",
+                    "default": "80"
+                },
+                {
+                    "name": "target_port",
+                    "description": "Target port on pods",
+                    "default": "8080"
+                },
+                {
+                    "name": "service_type",
+                    "description": "Type of service (ClusterIP, NodePort, LoadBalancer)",
+                    "default": "ClusterIP"
+                }
+            ]
+        },
+        {
+            "name": "Delete Service",
+            "command": "kubectl delete service {service_name}",
+            "description": "Deletes a service",
+            "groupName": "Kubernetes Service Management",
+            "variables": [
+                {
+                    "name": "service_name",
+                    "description": "Name of the service to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Namespaces",
+            "command": "kubectl get namespaces",
+            "description": "Lists all namespaces",
+            "groupName": "Kubernetes Namespace Management",
+            "variables": []
+        },
+        {
+            "name": "Create Namespace",
+            "command": "kubectl create namespace {namespace_name}",
+            "description": "Creates a new namespace",
+            "groupName": "Kubernetes Namespace Management",
+            "variables": [
+                {
+                    "name": "namespace_name",
+                    "description": "Name of the namespace to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Namespace",
+            "command": "kubectl delete namespace {namespace_name}",
+            "description": "Deletes a namespace",
+            "groupName": "Kubernetes Namespace Management",
+            "variables": [
+                {
+                    "name": "namespace_name",
+                    "description": "Name of the namespace to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Default Namespace",
+            "command": "kubectl config set-context --current --namespace={namespace_name}",
+            "description": "Sets the default namespace for kubectl commands",
+            "groupName": "Kubernetes Namespace Management",
+            "variables": [
+                {
+                    "name": "namespace_name",
+                    "description": "Name of the namespace to set as default",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All ConfigMaps",
+            "command": "kubectl get configmaps",
+            "description": "Lists all ConfigMaps in the current namespace",
+            "groupName": "Kubernetes ConfigMap and Secret Management",
+            "variables": []
+        },
+        {
+            "name": "Create ConfigMap",
+            "command": "kubectl create configmap {configmap_name} --from-literal={key}={value}",
+            "description": "Creates a ConfigMap with key-value pairs",
+            "groupName": "Kubernetes ConfigMap and Secret Management",
+            "variables": [
+                {
+                    "name": "configmap_name",
+                    "description": "Name of the ConfigMap",
+                    "default": ""
+                },
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value for the key",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create ConfigMap from File",
+            "command": "kubectl create configmap {configmap_name} --from-file={file_path}",
+            "description": "Creates a ConfigMap from a file",
+            "groupName": "Kubernetes ConfigMap and Secret Management",
+            "variables": [
+                {
+                    "name": "configmap_name",
+                    "description": "Name of the ConfigMap",
+                    "default": ""
+                },
+                {
+                    "name": "file_path",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Secrets",
+            "command": "kubectl get secrets",
+            "description": "Lists all secrets in the current namespace",
+            "groupName": "Kubernetes ConfigMap and Secret Management",
+            "variables": []
+        },
+        {
+            "name": "Create Secret",
+            "command": "kubectl create secret generic {secret_name} --from-literal={key}={value}",
+            "description": "Creates a generic secret with key-value pairs",
+            "groupName": "Kubernetes ConfigMap and Secret Management",
+            "variables": [
+                {
+                    "name": "secret_name",
+                    "description": "Name of the secret",
+                    "default": ""
+                },
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value for the key",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Secret from File",
+            "command": "kubectl create secret generic {secret_name} --from-file={file_path}",
+            "description": "Creates a secret from a file",
+            "groupName": "Kubernetes ConfigMap and Secret Management",
+            "variables": [
+                {
+                    "name": "secret_name",
+                    "description": "Name of the secret",
+                    "default": ""
+                },
+                {
+                    "name": "file_path",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Resources",
+            "command": "kubectl get all",
+            "description": "Lists all resources in the current namespace",
+            "groupName": "Kubernetes Resource Inspection",
+            "variables": []
+        },
+        {
+            "name": "Get Resource YAML",
+            "command": "kubectl get {resource_type} {resource_name} -o yaml",
+            "description": "Gets resource configuration in YAML format",
+            "groupName": "Kubernetes Resource Inspection",
+            "variables": [
+                {
+                    "name": "resource_type",
+                    "description": "Type of resource (pod, service, deployment, etc.)",
+                    "default": ""
+                },
+                {
+                    "name": "resource_name",
+                    "description": "Name of the resource",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Resource JSON",
+            "command": "kubectl get {resource_type} {resource_name} -o json",
+            "description": "Gets resource configuration in JSON format",
+            "groupName": "Kubernetes Resource Inspection",
+            "variables": [
+                {
+                    "name": "resource_type",
+                    "description": "Type of resource (pod, service, deployment, etc.)",
+                    "default": ""
+                },
+                {
+                    "name": "resource_name",
+                    "description": "Name of the resource",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Resource Events",
+            "command": "kubectl get events --sort-by=.metadata.creationTimestamp",
+            "description": "Lists events sorted by creation timestamp",
+            "groupName": "Kubernetes Resource Inspection",
+            "variables": []
+        },
+        {
+            "name": "Get Node Information",
+            "command": "kubectl get nodes -o wide",
+            "description": "Shows detailed information about cluster nodes",
+            "groupName": "Kubernetes Resource Inspection",
+            "variables": []
+        },
+        {
+            "name": "Describe Node",
+            "command": "kubectl describe node {node_name}",
+            "description": "Shows detailed description of a node",
+            "groupName": "Kubernetes Resource Inspection",
+            "variables": [
+                {
+                    "name": "node_name",
+                    "description": "Name of the node",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Scale Horizontal Pod Autoscaler",
+            "command": "kubectl autoscale deployment {deployment_name} --min={min_replicas} --max={max_replicas} --cpu-percent={cpu_percent}",
+            "description": "Creates a horizontal pod autoscaler for a deployment",
+            "groupName": "Kubernetes Scaling Operations",
+            "variables": [
+                {
+                    "name": "deployment_name",
+                    "description": "Name of the deployment",
+                    "default": ""
+                },
+                {
+                    "name": "min_replicas",
+                    "description": "Minimum number of replicas",
+                    "default": "2"
+                },
+                {
+                    "name": "max_replicas",
+                    "description": "Maximum number of replicas",
+                    "default": "10"
+                },
+                {
+                    "name": "cpu_percent",
+                    "description": "CPU utilization percentage threshold",
+                    "default": "80"
+                }
+            ]
+        },
+        {
+            "name": "Get Horizontal Pod Autoscaler",
+            "command": "kubectl get hpa",
+            "description": "Lists horizontal pod autoscalers",
+            "groupName": "Kubernetes Scaling Operations",
+            "variables": []
+        },
+        {
+            "name": "View Pod Logs",
+            "command": "kubectl logs {pod_name}",
+            "description": "Shows logs from a pod",
+            "groupName": "Kubernetes Logging and Monitoring",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Follow Pod Logs",
+            "command": "kubectl logs -f {pod_name}",
+            "description": "Follows logs from a pod in real-time",
+            "groupName": "Kubernetes Logging and Monitoring",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "View Previous Pod Logs",
+            "command": "kubectl logs {pod_name} --previous",
+            "description": "Shows logs from the previous instance of a pod",
+            "groupName": "Kubernetes Logging and Monitoring",
+            "variables": [
+                {
+                    "name": "pod_name",
+                    "description": "Name of the pod",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "View Logs from All Pods in Deployment",
+            "command": "kubectl logs -l app={app_label}",
+            "description": "Shows logs from all pods with a specific label",
+            "groupName": "Kubernetes Logging and Monitoring",
+            "variables": [
+                {
+                    "name": "app_label",
+                    "description": "App label value",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Cluster Info",
+            "command": "kubectl cluster-info",
+            "description": "Shows cluster information",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": []
+        },
+        {
+            "name": "Get Cluster Version",
+            "command": "kubectl version",
+            "description": "Shows client and server version information",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": []
+        },
+        {
+            "name": "Get Current Context",
+            "command": "kubectl config current-context",
+            "description": "Shows the current context",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": []
+        },
+        {
+            "name": "List All Contexts",
+            "command": "kubectl config get-contexts",
+            "description": "Lists all available contexts",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": []
+        },
+        {
+            "name": "Switch Context",
+            "command": "kubectl config use-context {context_name}",
+            "description": "Switches to a different context",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": [
+                {
+                    "name": "context_name",
+                    "description": "Name of the context to switch to",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Drain Node",
+            "command": "kubectl drain {node_name} --ignore-daemonsets",
+            "description": "Drains a node for maintenance",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": [
+                {
+                    "name": "node_name",
+                    "description": "Name of the node to drain",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Cordon Node",
+            "command": "kubectl cordon {node_name}",
+            "description": "Marks a node as unschedulable",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": [
+                {
+                    "name": "node_name",
+                    "description": "Name of the node",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Uncordon Node",
+            "command": "kubectl uncordon {node_name}",
+            "description": "Marks a node as schedulable",
+            "groupName": "Kubernetes Cluster Management",
+            "variables": [
+                {
+                    "name": "node_name",
+                    "description": "Name of the node",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete All Resources in Namespace",
+            "command": "kubectl delete all --all -n {namespace_name}",
+            "description": "Deletes all resources in a namespace",
+            "groupName": "Kubernetes Resource Cleanup",
+            "variables": [
+                {
+                    "name": "namespace_name",
+                    "description": "Name of the namespace",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete All Pods",
+            "command": "kubectl delete pods --all",
+            "description": "Deletes all pods in the current namespace",
+            "groupName": "Kubernetes Resource Cleanup",
+            "variables": []
+        },
+        {
+            "name": "Delete All Deployments",
+            "command": "kubectl delete deployments --all",
+            "description": "Deletes all deployments in the current namespace",
+            "groupName": "Kubernetes Resource Cleanup",
+            "variables": []
+        },
+        {
+            "name": "Delete All Services",
+            "command": "kubectl delete services --all",
+            "description": "Deletes all services in the current namespace",
+            "groupName": "Kubernetes Resource Cleanup",
+            "variables": []
+        },
+        {
+            "name": "Delete All ConfigMaps",
+            "command": "kubectl delete configmaps --all",
+            "description": "Deletes all ConfigMaps in the current namespace",
+            "groupName": "Kubernetes Resource Cleanup",
+            "variables": []
+        },
+        {
+            "name": "Delete All Secrets",
+            "command": "kubectl delete secrets --all",
+            "description": "Deletes all secrets in the current namespace",
+            "groupName": "Kubernetes Resource Cleanup",
+            "variables": []
+        }
+    ]
+}

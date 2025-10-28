@@ -1,0 +1,1154 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Redis Connection and Authentication",
+            "description": "Commands for connecting to Redis servers"
+        },
+        {
+            "name": "Redis String Operations",
+            "description": "Commands for working with Redis string data type"
+        },
+        {
+            "name": "Redis Hash Operations",
+            "description": "Commands for working with Redis hash data type"
+        },
+        {
+            "name": "Redis List Operations",
+            "description": "Commands for working with Redis list data type"
+        },
+        {
+            "name": "Redis Set Operations",
+            "description": "Commands for working with Redis set data type"
+        },
+        {
+            "name": "Redis Sorted Set Operations",
+            "description": "Commands for working with Redis sorted set data type"
+        },
+        {
+            "name": "Redis Key Management",
+            "description": "Commands for managing Redis keys"
+        },
+        {
+            "name": "Redis Server Management",
+            "description": "Commands for Redis server administration and monitoring"
+        },
+        {
+            "name": "Redis Pub/Sub Operations",
+            "description": "Commands for Redis publish/subscribe functionality"
+        },
+        {
+            "name": "Redis Transaction Operations",
+            "description": "Commands for Redis transactions and scripting"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Connect to Redis",
+            "command": "redis-cli -h {host} -p {port}",
+            "description": "Connects to a Redis server",
+            "groupName": "Redis Connection and Authentication",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Redis host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Redis port",
+                    "default": "6379"
+                }
+            ]
+        },
+        {
+            "name": "Connect with Password",
+            "command": "redis-cli -h {host} -p {port} -a {password}",
+            "description": "Connects to Redis with authentication",
+            "groupName": "Redis Connection and Authentication",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Redis host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Redis port",
+                    "default": "6379"
+                },
+                {
+                    "name": "password",
+                    "description": "Redis password",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Connect to Redis Database",
+            "command": "redis-cli -h {host} -p {port} -n {database}",
+            "description": "Connects to a specific Redis database",
+            "groupName": "Redis Connection and Authentication",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Redis host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Redis port",
+                    "default": "6379"
+                },
+                {
+                    "name": "database",
+                    "description": "Database number (0-15)",
+                    "default": "0"
+                }
+            ]
+        },
+        {
+            "name": "Authenticate",
+            "command": "AUTH {password}",
+            "description": "Authenticates with Redis server",
+            "groupName": "Redis Connection and Authentication",
+            "variables": [
+                {
+                    "name": "password",
+                    "description": "Redis password",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Ping Server",
+            "command": "PING",
+            "description": "Tests connection to Redis server",
+            "groupName": "Redis Connection and Authentication",
+            "variables": []
+        },
+        {
+            "name": "Set String Value",
+            "command": "SET {key} {value}",
+            "description": "Sets a string value for a key",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value to store",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set String with Expiration",
+            "command": "SET {key} {value} EX {seconds}",
+            "description": "Sets a string value with expiration time",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value to store",
+                    "default": ""
+                },
+                {
+                    "name": "seconds",
+                    "description": "Expiration time in seconds",
+                    "default": "3600"
+                }
+            ]
+        },
+        {
+            "name": "Get String Value",
+            "command": "GET {key}",
+            "description": "Gets the value of a key",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Multiple Keys",
+            "command": "MSET {key1} {value1} {key2} {value2}",
+            "description": "Sets multiple key-value pairs",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key1",
+                    "description": "First key name",
+                    "default": ""
+                },
+                {
+                    "name": "value1",
+                    "description": "First value",
+                    "default": ""
+                },
+                {
+                    "name": "key2",
+                    "description": "Second key name",
+                    "default": ""
+                },
+                {
+                    "name": "value2",
+                    "description": "Second value",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Multiple Keys",
+            "command": "MGET {key1} {key2}",
+            "description": "Gets values of multiple keys",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key1",
+                    "description": "First key name",
+                    "default": ""
+                },
+                {
+                    "name": "key2",
+                    "description": "Second key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Increment Value",
+            "command": "INCR {key}",
+            "description": "Increments the integer value of a key by 1",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Increment by Amount",
+            "command": "INCRBY {key} {increment}",
+            "description": "Increments the integer value of a key by a specified amount",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "increment",
+                    "description": "Amount to increment by",
+                    "default": "1"
+                }
+            ]
+        },
+        {
+            "name": "Decrement Value",
+            "command": "DECR {key}",
+            "description": "Decrements the integer value of a key by 1",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Append to String",
+            "command": "APPEND {key} {value}",
+            "description": "Appends a value to a string",
+            "groupName": "Redis String Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value to append",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Hash Field",
+            "command": "HSET {key} {field} {value}",
+            "description": "Sets a field in a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                },
+                {
+                    "name": "field",
+                    "description": "Field name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Field value",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Hash Field",
+            "command": "HGET {key} {field}",
+            "description": "Gets a field value from a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                },
+                {
+                    "name": "field",
+                    "description": "Field name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Hash Fields",
+            "command": "HGETALL {key}",
+            "description": "Gets all fields and values from a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Multiple Hash Fields",
+            "command": "HMSET {key} {field1} {value1} {field2} {value2}",
+            "description": "Sets multiple fields in a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                },
+                {
+                    "name": "field1",
+                    "description": "First field name",
+                    "default": ""
+                },
+                {
+                    "name": "value1",
+                    "description": "First field value",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Second field name",
+                    "default": ""
+                },
+                {
+                    "name": "value2",
+                    "description": "Second field value",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Multiple Hash Fields",
+            "command": "HMGET {key} {field1} {field2}",
+            "description": "Gets multiple field values from a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                },
+                {
+                    "name": "field1",
+                    "description": "First field name",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Second field name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Hash Field",
+            "command": "HDEL {key} {field}",
+            "description": "Deletes a field from a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                },
+                {
+                    "name": "field",
+                    "description": "Field name to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Check Hash Field Exists",
+            "command": "HEXISTS {key} {field}",
+            "description": "Checks if a field exists in a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                },
+                {
+                    "name": "field",
+                    "description": "Field name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Hash Field Names",
+            "command": "HKEYS {key}",
+            "description": "Gets all field names in a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Hash Field Values",
+            "command": "HVALS {key}",
+            "description": "Gets all field values in a hash",
+            "groupName": "Redis Hash Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Hash key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Push to List (Left)",
+            "command": "LPUSH {key} {value}",
+            "description": "Pushes a value to the left end of a list",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value to push",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Push to List (Right)",
+            "command": "RPUSH {key} {value}",
+            "description": "Pushes a value to the right end of a list",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value to push",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Pop from List (Left)",
+            "command": "LPOP {key}",
+            "description": "Pops a value from the left end of a list",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Pop from List (Right)",
+            "command": "RPOP {key}",
+            "description": "Pops a value from the right end of a list",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get List Length",
+            "command": "LLEN {key}",
+            "description": "Gets the length of a list",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get List Range",
+            "command": "LRANGE {key} {start} {stop}",
+            "description": "Gets a range of elements from a list",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                },
+                {
+                    "name": "start",
+                    "description": "Start index",
+                    "default": "0"
+                },
+                {
+                    "name": "stop",
+                    "description": "Stop index",
+                    "default": "-1"
+                }
+            ]
+        },
+        {
+            "name": "Get List Element by Index",
+            "command": "LINDEX {key} {index}",
+            "description": "Gets an element from a list by index",
+            "groupName": "Redis List Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "List key name",
+                    "default": ""
+                },
+                {
+                    "name": "index",
+                    "description": "Element index",
+                    "default": "0"
+                }
+            ]
+        },
+        {
+            "name": "Add to Set",
+            "command": "SADD {key} {member}",
+            "description": "Adds a member to a set",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Set key name",
+                    "default": ""
+                },
+                {
+                    "name": "member",
+                    "description": "Member to add",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove from Set",
+            "command": "SREM {key} {member}",
+            "description": "Removes a member from a set",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Set key name",
+                    "default": ""
+                },
+                {
+                    "name": "member",
+                    "description": "Member to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Set Members",
+            "command": "SMEMBERS {key}",
+            "description": "Gets all members of a set",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Set key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Check Set Membership",
+            "command": "SISMEMBER {key} {member}",
+            "description": "Checks if a member exists in a set",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Set key name",
+                    "default": ""
+                },
+                {
+                    "name": "member",
+                    "description": "Member to check",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Set Size",
+            "command": "SCARD {key}",
+            "description": "Gets the number of members in a set",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Set key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Intersection",
+            "command": "SINTER {key1} {key2}",
+            "description": "Gets the intersection of multiple sets",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key1",
+                    "description": "First set key",
+                    "default": ""
+                },
+                {
+                    "name": "key2",
+                    "description": "Second set key",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Union",
+            "command": "SUNION {key1} {key2}",
+            "description": "Gets the union of multiple sets",
+            "groupName": "Redis Set Operations",
+            "variables": [
+                {
+                    "name": "key1",
+                    "description": "First set key",
+                    "default": ""
+                },
+                {
+                    "name": "key2",
+                    "description": "Second set key",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Add to Sorted Set",
+            "command": "ZADD {key} {score} {member}",
+            "description": "Adds a member to a sorted set with a score",
+            "groupName": "Redis Sorted Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Sorted set key name",
+                    "default": ""
+                },
+                {
+                    "name": "score",
+                    "description": "Score for the member",
+                    "default": "0"
+                },
+                {
+                    "name": "member",
+                    "description": "Member to add",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Sorted Set Range",
+            "command": "ZRANGE {key} {start} {stop}",
+            "description": "Gets a range of members from a sorted set",
+            "groupName": "Redis Sorted Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Sorted set key name",
+                    "default": ""
+                },
+                {
+                    "name": "start",
+                    "description": "Start index",
+                    "default": "0"
+                },
+                {
+                    "name": "stop",
+                    "description": "Stop index",
+                    "default": "-1"
+                }
+            ]
+        },
+        {
+            "name": "Get Sorted Set Range by Score",
+            "command": "ZRANGEBYSCORE {key} {min} {max}",
+            "description": "Gets members from a sorted set by score range",
+            "groupName": "Redis Sorted Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Sorted set key name",
+                    "default": ""
+                },
+                {
+                    "name": "min",
+                    "description": "Minimum score",
+                    "default": "0"
+                },
+                {
+                    "name": "max",
+                    "description": "Maximum score",
+                    "default": "100"
+                }
+            ]
+        },
+        {
+            "name": "Get Sorted Set Member Score",
+            "command": "ZSCORE {key} {member}",
+            "description": "Gets the score of a member in a sorted set",
+            "groupName": "Redis Sorted Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Sorted set key name",
+                    "default": ""
+                },
+                {
+                    "name": "member",
+                    "description": "Member name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove from Sorted Set",
+            "command": "ZREM {key} {member}",
+            "description": "Removes a member from a sorted set",
+            "groupName": "Redis Sorted Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Sorted set key name",
+                    "default": ""
+                },
+                {
+                    "name": "member",
+                    "description": "Member to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Sorted Set Size",
+            "command": "ZCARD {key}",
+            "description": "Gets the number of members in a sorted set",
+            "groupName": "Redis Sorted Set Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Sorted set key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List All Keys",
+            "command": "KEYS *",
+            "description": "Lists all keys in the database",
+            "groupName": "Redis Key Management",
+            "variables": []
+        },
+        {
+            "name": "List Keys by Pattern",
+            "command": "KEYS {pattern}",
+            "description": "Lists keys matching a pattern",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Key pattern (e.g., user:*",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Check Key Exists",
+            "command": "EXISTS {key}",
+            "description": "Checks if a key exists",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Key",
+            "command": "DEL {key}",
+            "description": "Deletes a key",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Key Expiration",
+            "command": "EXPIRE {key} {seconds}",
+            "description": "Sets expiration time for a key",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                },
+                {
+                    "name": "seconds",
+                    "description": "Expiration time in seconds",
+                    "default": "3600"
+                }
+            ]
+        },
+        {
+            "name": "Get Key TTL",
+            "command": "TTL {key}",
+            "description": "Gets the time to live of a key",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Rename Key",
+            "command": "RENAME {old_key} {new_key}",
+            "description": "Renames a key",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "old_key",
+                    "description": "Current key name",
+                    "default": ""
+                },
+                {
+                    "name": "new_key",
+                    "description": "New key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Key Type",
+            "command": "TYPE {key}",
+            "description": "Gets the data type of a key",
+            "groupName": "Redis Key Management",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Server Info",
+            "command": "INFO",
+            "description": "Gets information about the Redis server",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Get Server Info Section",
+            "command": "INFO {section}",
+            "description": "Gets specific information section from Redis server",
+            "groupName": "Redis Server Management",
+            "variables": [
+                {
+                    "name": "section",
+                    "description": "Info section (e.g., memory, stats, clients)",
+                    "default": "memory"
+                }
+            ]
+        },
+        {
+            "name": "Get Redis Version",
+            "command": "INFO server",
+            "description": "Gets Redis server version information",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Get Memory Usage",
+            "command": "INFO memory",
+            "description": "Gets memory usage information",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Get Database Size",
+            "command": "DBSIZE",
+            "description": "Gets the number of keys in the current database",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Flush Current Database",
+            "command": "FLUSHDB",
+            "description": "Removes all keys from the current database",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Flush All Databases",
+            "command": "FLUSHALL",
+            "description": "Removes all keys from all databases",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Select Database",
+            "command": "SELECT {database}",
+            "description": "Selects a different database",
+            "groupName": "Redis Server Management",
+            "variables": [
+                {
+                    "name": "database",
+                    "description": "Database number (0-15)",
+                    "default": "0"
+                }
+            ]
+        },
+        {
+            "name": "Save Database",
+            "command": "SAVE",
+            "description": "Saves the database to disk",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Background Save",
+            "command": "BGSAVE",
+            "description": "Saves the database to disk in the background",
+            "groupName": "Redis Server Management",
+            "variables": []
+        },
+        {
+            "name": "Subscribe to Channel",
+            "command": "SUBSCRIBE {channel}",
+            "description": "Subscribes to a channel for messages",
+            "groupName": "Redis Pub/Sub Operations",
+            "variables": [
+                {
+                    "name": "channel",
+                    "description": "Channel name to subscribe to",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Publish Message",
+            "command": "PUBLISH {channel} {message}",
+            "description": "Publishes a message to a channel",
+            "groupName": "Redis Pub/Sub Operations",
+            "variables": [
+                {
+                    "name": "channel",
+                    "description": "Channel name",
+                    "default": ""
+                },
+                {
+                    "name": "message",
+                    "description": "Message to publish",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Unsubscribe from Channel",
+            "command": "UNSUBSCRIBE {channel}",
+            "description": "Unsubscribes from a channel",
+            "groupName": "Redis Pub/Sub Operations",
+            "variables": [
+                {
+                    "name": "channel",
+                    "description": "Channel name to unsubscribe from",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Pattern Subscribe",
+            "command": "PSUBSCRIBE {pattern}",
+            "description": "Subscribes to channels matching a pattern",
+            "groupName": "Redis Pub/Sub Operations",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Channel pattern (e.g., news.*)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Pattern Unsubscribe",
+            "command": "PUNSUBSCRIBE {pattern}",
+            "description": "Unsubscribes from channels matching a pattern",
+            "groupName": "Redis Pub/Sub Operations",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Channel pattern",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Start Transaction",
+            "command": "MULTI",
+            "description": "Starts a transaction",
+            "groupName": "Redis Transaction Operations",
+            "variables": []
+        },
+        {
+            "name": "Execute Transaction",
+            "command": "EXEC",
+            "description": "Executes all commands in a transaction",
+            "groupName": "Redis Transaction Operations",
+            "variables": []
+        },
+        {
+            "name": "Discard Transaction",
+            "command": "DISCARD",
+            "description": "Discards all commands in a transaction",
+            "groupName": "Redis Transaction Operations",
+            "variables": []
+        },
+        {
+            "name": "Watch Key",
+            "command": "WATCH {key}",
+            "description": "Watches a key for changes during a transaction",
+            "groupName": "Redis Transaction Operations",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Key name to watch",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Unwatch Keys",
+            "command": "UNWATCH",
+            "description": "Unwatches all keys",
+            "groupName": "Redis Transaction Operations",
+            "variables": []
+        },
+        {
+            "name": "Execute Lua Script",
+            "command": "EVAL \"{script}\" {numkeys} {key1} {key2} {arg1} {arg2}",
+            "description": "Executes a Lua script",
+            "groupName": "Redis Transaction Operations",
+            "variables": [
+                {
+                    "name": "script",
+                    "description": "Lua script to execute",
+                    "default": ""
+                },
+                {
+                    "name": "numkeys",
+                    "description": "Number of keys",
+                    "default": "0"
+                },
+                {
+                    "name": "key1",
+                    "description": "First key",
+                    "default": ""
+                },
+                {
+                    "name": "key2",
+                    "description": "Second key",
+                    "default": ""
+                },
+                {
+                    "name": "arg1",
+                    "description": "First argument",
+                    "default": ""
+                },
+                {
+                    "name": "arg2",
+                    "description": "Second argument",
+                    "default": ""
+                }
+            ]
+        }
+    ]
+}

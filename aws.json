@@ -4,6 +4,34 @@
         {
             "name": "AWS EC2 Commands",
             "description": "Collection of AWS CLI commands for managing EC2 instances, security groups, and related resources"
+        },
+        {
+            "name": "AWS S3 Commands",
+            "description": "Commands for managing S3 buckets and objects"
+        },
+        {
+            "name": "AWS Lambda Commands",
+            "description": "Commands for managing AWS Lambda functions"
+        },
+        {
+            "name": "AWS IAM Commands",
+            "description": "Commands for managing IAM users, roles, and policies"
+        },
+        {
+            "name": "AWS CloudFormation Commands",
+            "description": "Commands for managing CloudFormation stacks"
+        },
+        {
+            "name": "AWS RDS Commands",
+            "description": "Commands for managing RDS database instances"
+        },
+        {
+            "name": "AWS Route53 Commands",
+            "description": "Commands for managing DNS records and hosted zones"
+        },
+        {
+            "name": "AWS CloudWatch Commands",
+            "description": "Commands for monitoring and logging"
         }
     ],
     "snippets": [
@@ -229,6 +257,519 @@
             "description": "Lists available AMIs owned by the user or Amazon",
             "groupName": "AWS EC2 Commands",
             "variables": []
+        },
+        {
+            "name": "List S3 Buckets",
+            "command": "aws s3 ls",
+            "description": "Lists all S3 buckets",
+            "groupName": "AWS S3 Commands",
+            "variables": []
+        },
+        {
+            "name": "Create S3 Bucket",
+            "command": "aws s3 mb s3://{bucket_name}",
+            "description": "Creates a new S3 bucket",
+            "groupName": "AWS S3 Commands",
+            "variables": [
+                {
+                    "name": "bucket_name",
+                    "description": "Name of the bucket to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete S3 Bucket",
+            "command": "aws s3 rb s3://{bucket_name} --force",
+            "description": "Deletes an S3 bucket and all its contents",
+            "groupName": "AWS S3 Commands",
+            "variables": [
+                {
+                    "name": "bucket_name",
+                    "description": "Name of the bucket to delete",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List S3 Objects",
+            "command": "aws s3 ls s3://{bucket_name}",
+            "description": "Lists objects in an S3 bucket",
+            "groupName": "AWS S3 Commands",
+            "variables": [
+                {
+                    "name": "bucket_name",
+                    "description": "Name of the S3 bucket",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Copy File to S3",
+            "command": "aws s3 cp {local_file} s3://{bucket_name}/{s3_key}",
+            "description": "Copies a local file to S3",
+            "groupName": "AWS S3 Commands",
+            "variables": [
+                {
+                    "name": "local_file",
+                    "description": "Path to local file",
+                    "default": ""
+                },
+                {
+                    "name": "bucket_name",
+                    "description": "Name of the S3 bucket",
+                    "default": ""
+                },
+                {
+                    "name": "s3_key",
+                    "description": "S3 object key",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Copy File from S3",
+            "command": "aws s3 cp s3://{bucket_name}/{s3_key} {local_file}",
+            "description": "Copies a file from S3 to local",
+            "groupName": "AWS S3 Commands",
+            "variables": [
+                {
+                    "name": "bucket_name",
+                    "description": "Name of the S3 bucket",
+                    "default": ""
+                },
+                {
+                    "name": "s3_key",
+                    "description": "S3 object key",
+                    "default": ""
+                },
+                {
+                    "name": "local_file",
+                    "description": "Path to local file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sync Directory to S3",
+            "command": "aws s3 sync {local_directory} s3://{bucket_name}/{prefix}",
+            "description": "Syncs a local directory to S3",
+            "groupName": "AWS S3 Commands",
+            "variables": [
+                {
+                    "name": "local_directory",
+                    "description": "Path to local directory",
+                    "default": ""
+                },
+                {
+                    "name": "bucket_name",
+                    "description": "Name of the S3 bucket",
+                    "default": ""
+                },
+                {
+                    "name": "prefix",
+                    "description": "S3 prefix",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Lambda Functions",
+            "command": "aws lambda list-functions",
+            "description": "Lists all Lambda functions",
+            "groupName": "AWS Lambda Commands",
+            "variables": []
+        },
+        {
+            "name": "Create Lambda Function",
+            "command": "aws lambda create-function --function-name {function_name} --runtime {runtime} --role {role_arn} --handler {handler} --zip-file fileb://{zip_file}",
+            "description": "Creates a new Lambda function",
+            "groupName": "AWS Lambda Commands",
+            "variables": [
+                {
+                    "name": "function_name",
+                    "description": "Name of the Lambda function",
+                    "default": ""
+                },
+                {
+                    "name": "runtime",
+                    "description": "Runtime (e.g., python3.9, nodejs18.x)",
+                    "default": "python3.9"
+                },
+                {
+                    "name": "role_arn",
+                    "description": "ARN of the execution role",
+                    "default": ""
+                },
+                {
+                    "name": "handler",
+                    "description": "Handler function",
+                    "default": "index.handler"
+                },
+                {
+                    "name": "zip_file",
+                    "description": "Path to deployment package",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Invoke Lambda Function",
+            "command": "aws lambda invoke --function-name {function_name} --payload '{payload}' {output_file}",
+            "description": "Invokes a Lambda function",
+            "groupName": "AWS Lambda Commands",
+            "variables": [
+                {
+                    "name": "function_name",
+                    "description": "Name of the Lambda function",
+                    "default": ""
+                },
+                {
+                    "name": "payload",
+                    "description": "JSON payload",
+                    "default": "{}"
+                },
+                {
+                    "name": "output_file",
+                    "description": "Output file for response",
+                    "default": "response.json"
+                }
+            ]
+        },
+        {
+            "name": "Update Lambda Function Code",
+            "command": "aws lambda update-function-code --function-name {function_name} --zip-file fileb://{zip_file}",
+            "description": "Updates Lambda function code",
+            "groupName": "AWS Lambda Commands",
+            "variables": [
+                {
+                    "name": "function_name",
+                    "description": "Name of the Lambda function",
+                    "default": ""
+                },
+                {
+                    "name": "zip_file",
+                    "description": "Path to deployment package",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Lambda Function",
+            "command": "aws lambda delete-function --function-name {function_name}",
+            "description": "Deletes a Lambda function",
+            "groupName": "AWS Lambda Commands",
+            "variables": [
+                {
+                    "name": "function_name",
+                    "description": "Name of the Lambda function",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List IAM Users",
+            "command": "aws iam list-users",
+            "description": "Lists all IAM users",
+            "groupName": "AWS IAM Commands",
+            "variables": []
+        },
+        {
+            "name": "Create IAM User",
+            "command": "aws iam create-user --user-name {user_name}",
+            "description": "Creates a new IAM user",
+            "groupName": "AWS IAM Commands",
+            "variables": [
+                {
+                    "name": "user_name",
+                    "description": "Name of the user to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Attach Policy to User",
+            "command": "aws iam attach-user-policy --user-name {user_name} --policy-arn {policy_arn}",
+            "description": "Attaches a policy to an IAM user",
+            "groupName": "AWS IAM Commands",
+            "variables": [
+                {
+                    "name": "user_name",
+                    "description": "Name of the user",
+                    "default": ""
+                },
+                {
+                    "name": "policy_arn",
+                    "description": "ARN of the policy to attach",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Access Key",
+            "command": "aws iam create-access-key --user-name {user_name}",
+            "description": "Creates access keys for an IAM user",
+            "groupName": "AWS IAM Commands",
+            "variables": [
+                {
+                    "name": "user_name",
+                    "description": "Name of the user",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List IAM Roles",
+            "command": "aws iam list-roles",
+            "description": "Lists all IAM roles",
+            "groupName": "AWS IAM Commands",
+            "variables": []
+        },
+        {
+            "name": "Create IAM Role",
+            "command": "aws iam create-role --role-name {role_name} --assume-role-policy-document '{trust_policy}'",
+            "description": "Creates a new IAM role",
+            "groupName": "AWS IAM Commands",
+            "variables": [
+                {
+                    "name": "role_name",
+                    "description": "Name of the role to create",
+                    "default": ""
+                },
+                {
+                    "name": "trust_policy",
+                    "description": "Trust policy JSON document",
+                    "default": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+                }
+            ]
+        },
+        {
+            "name": "List CloudFormation Stacks",
+            "command": "aws cloudformation list-stacks",
+            "description": "Lists all CloudFormation stacks",
+            "groupName": "AWS CloudFormation Commands",
+            "variables": []
+        },
+        {
+            "name": "Create CloudFormation Stack",
+            "command": "aws cloudformation create-stack --stack-name {stack_name} --template-body file://{template_file}",
+            "description": "Creates a CloudFormation stack",
+            "groupName": "AWS CloudFormation Commands",
+            "variables": [
+                {
+                    "name": "stack_name",
+                    "description": "Name of the stack",
+                    "default": ""
+                },
+                {
+                    "name": "template_file",
+                    "description": "Path to CloudFormation template",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Update CloudFormation Stack",
+            "command": "aws cloudformation update-stack --stack-name {stack_name} --template-body file://{template_file}",
+            "description": "Updates a CloudFormation stack",
+            "groupName": "AWS CloudFormation Commands",
+            "variables": [
+                {
+                    "name": "stack_name",
+                    "description": "Name of the stack",
+                    "default": ""
+                },
+                {
+                    "name": "template_file",
+                    "description": "Path to CloudFormation template",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete CloudFormation Stack",
+            "command": "aws cloudformation delete-stack --stack-name {stack_name}",
+            "description": "Deletes a CloudFormation stack",
+            "groupName": "AWS CloudFormation Commands",
+            "variables": [
+                {
+                    "name": "stack_name",
+                    "description": "Name of the stack",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Describe CloudFormation Stack",
+            "command": "aws cloudformation describe-stacks --stack-name {stack_name}",
+            "description": "Describes a CloudFormation stack",
+            "groupName": "AWS CloudFormation Commands",
+            "variables": [
+                {
+                    "name": "stack_name",
+                    "description": "Name of the stack",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List RDS Instances",
+            "command": "aws rds describe-db-instances",
+            "description": "Lists all RDS database instances",
+            "groupName": "AWS RDS Commands",
+            "variables": []
+        },
+        {
+            "name": "Create RDS Instance",
+            "command": "aws rds create-db-instance --db-instance-identifier {db_identifier} --db-instance-class {instance_class} --engine {engine} --master-username {username} --master-user-password {password} --allocated-storage {storage}",
+            "description": "Creates a new RDS database instance",
+            "groupName": "AWS RDS Commands",
+            "variables": [
+                {
+                    "name": "db_identifier",
+                    "description": "Database instance identifier",
+                    "default": ""
+                },
+                {
+                    "name": "instance_class",
+                    "description": "Instance class (e.g., db.t3.micro)",
+                    "default": "db.t3.micro"
+                },
+                {
+                    "name": "engine",
+                    "description": "Database engine (e.g., mysql, postgres)",
+                    "default": "mysql"
+                },
+                {
+                    "name": "username",
+                    "description": "Master username",
+                    "default": ""
+                },
+                {
+                    "name": "password",
+                    "description": "Master password",
+                    "default": ""
+                },
+                {
+                    "name": "storage",
+                    "description": "Allocated storage in GB",
+                    "default": "20"
+                }
+            ]
+        },
+        {
+            "name": "Delete RDS Instance",
+            "command": "aws rds delete-db-instance --db-instance-identifier {db_identifier} --skip-final-snapshot",
+            "description": "Deletes an RDS database instance",
+            "groupName": "AWS RDS Commands",
+            "variables": [
+                {
+                    "name": "db_identifier",
+                    "description": "Database instance identifier",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Route53 Hosted Zones",
+            "command": "aws route53 list-hosted-zones",
+            "description": "Lists all Route53 hosted zones",
+            "groupName": "AWS Route53 Commands",
+            "variables": []
+        },
+        {
+            "name": "Create Route53 Record",
+            "command": "aws route53 change-resource-record-sets --hosted-zone-id {zone_id} --change-batch '{change_batch}'",
+            "description": "Creates a DNS record in Route53",
+            "groupName": "AWS Route53 Commands",
+            "variables": [
+                {
+                    "name": "zone_id",
+                    "description": "Hosted zone ID",
+                    "default": ""
+                },
+                {
+                    "name": "change_batch",
+                    "description": "JSON change batch",
+                    "default": "{\"Changes\":[{\"Action\":\"CREATE\",\"ResourceRecordSet\":{\"Name\":\"example.com\",\"Type\":\"A\",\"TTL\":300,\"ResourceRecords\":[{\"Value\":\"1.2.3.4\"}]}}]}"
+                }
+            ]
+        },
+        {
+            "name": "List CloudWatch Log Groups",
+            "command": "aws logs describe-log-groups",
+            "description": "Lists all CloudWatch log groups",
+            "groupName": "AWS CloudWatch Commands",
+            "variables": []
+        },
+        {
+            "name": "Get CloudWatch Logs",
+            "command": "aws logs get-log-events --log-group-name {log_group} --log-stream-name {log_stream}",
+            "description": "Gets log events from CloudWatch",
+            "groupName": "AWS CloudWatch Commands",
+            "variables": [
+                {
+                    "name": "log_group",
+                    "description": "Name of the log group",
+                    "default": ""
+                },
+                {
+                    "name": "log_stream",
+                    "description": "Name of the log stream",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List CloudWatch Metrics",
+            "command": "aws cloudwatch list-metrics --namespace {namespace}",
+            "description": "Lists CloudWatch metrics",
+            "groupName": "AWS CloudWatch Commands",
+            "variables": [
+                {
+                    "name": "namespace",
+                    "description": "Metric namespace",
+                    "default": "AWS/EC2"
+                }
+            ]
+        },
+        {
+            "name": "Get CloudWatch Metric Statistics",
+            "command": "aws cloudwatch get-metric-statistics --namespace {namespace} --metric-name {metric_name} --dimensions Name=InstanceId,Value={instance_id} --statistics Average --start-time {start_time} --end-time {end_time} --period {period}",
+            "description": "Gets CloudWatch metric statistics",
+            "groupName": "AWS CloudWatch Commands",
+            "variables": [
+                {
+                    "name": "namespace",
+                    "description": "Metric namespace",
+                    "default": "AWS/EC2"
+                },
+                {
+                    "name": "metric_name",
+                    "description": "Name of the metric",
+                    "default": "CPUUtilization"
+                },
+                {
+                    "name": "instance_id",
+                    "description": "Instance ID",
+                    "default": ""
+                },
+                {
+                    "name": "start_time",
+                    "description": "Start time (ISO format)",
+                    "default": "2024-01-01T00:00:00Z"
+                },
+                {
+                    "name": "end_time",
+                    "description": "End time (ISO format)",
+                    "default": "2024-01-01T23:59:59Z"
+                },
+                {
+                    "name": "period",
+                    "description": "Period in seconds",
+                    "default": "3600"
+                }
+            ]
         }
     ]
 }

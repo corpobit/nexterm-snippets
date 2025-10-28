@@ -1,0 +1,891 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "PostgreSQL Connection and Authentication",
+            "description": "Commands for connecting to PostgreSQL databases"
+        },
+        {
+            "name": "PostgreSQL Database Management",
+            "description": "Commands for creating and managing databases"
+        },
+        {
+            "name": "PostgreSQL User and Role Management",
+            "description": "Commands for managing users and roles"
+        },
+        {
+            "name": "PostgreSQL Table Management",
+            "description": "Commands for creating and managing tables"
+        },
+        {
+            "name": "PostgreSQL Data Operations",
+            "description": "Commands for inserting, updating, and querying data"
+        },
+        {
+            "name": "PostgreSQL Backup and Restore",
+            "description": "Commands for backing up and restoring databases"
+        },
+        {
+            "name": "PostgreSQL Performance and Monitoring",
+            "description": "Commands for monitoring and optimizing performance"
+        },
+        {
+            "name": "PostgreSQL Maintenance",
+            "description": "Commands for database maintenance and administration"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Connect to PostgreSQL",
+            "command": "psql -h {host} -p {port} -U {username} -d {database}",
+            "description": "Connects to a PostgreSQL database",
+            "groupName": "PostgreSQL Connection and Authentication",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database",
+                    "description": "Database name",
+                    "default": "postgres"
+                }
+            ]
+        },
+        {
+            "name": "Connect with Password Prompt",
+            "command": "psql -h {host} -p {port} -U {username} -W -d {database}",
+            "description": "Connects to PostgreSQL with password prompt",
+            "groupName": "PostgreSQL Connection and Authentication",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database",
+                    "description": "Database name",
+                    "default": "postgres"
+                }
+            ]
+        },
+        {
+            "name": "Connect with Connection String",
+            "command": "psql \"postgresql://{username}:{password}@{host}:{port}/{database}\"",
+            "description": "Connects using a connection string",
+            "groupName": "PostgreSQL Connection and Authentication",
+            "variables": [
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "password",
+                    "description": "Database password",
+                    "default": ""
+                },
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "database",
+                    "description": "Database name",
+                    "default": "postgres"
+                }
+            ]
+        },
+        {
+            "name": "List All Databases",
+            "command": "psql -l",
+            "description": "Lists all databases",
+            "groupName": "PostgreSQL Database Management",
+            "variables": []
+        },
+        {
+            "name": "Create Database",
+            "command": "createdb -h {host} -p {port} -U {username} {database_name}",
+            "description": "Creates a new database",
+            "groupName": "PostgreSQL Database Management",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Drop Database",
+            "command": "dropdb -h {host} -p {port} -U {username} {database_name}",
+            "description": "Drops a database",
+            "groupName": "PostgreSQL Database Management",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to drop",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Database with Owner",
+            "command": "createdb -h {host} -p {port} -U {username} -O {owner} {database_name}",
+            "description": "Creates a database with a specific owner",
+            "groupName": "PostgreSQL Database Management",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "owner",
+                    "description": "Database owner",
+                    "default": ""
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Database with Template",
+            "command": "createdb -h {host} -p {port} -U {username} -T {template} {database_name}",
+            "description": "Creates a database from a template",
+            "groupName": "PostgreSQL Database Management",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "template",
+                    "description": "Template database name",
+                    "default": "template0"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List All Users",
+            "command": "psql -c \"\\du\"",
+            "description": "Lists all users and roles",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": []
+        },
+        {
+            "name": "Create User",
+            "command": "psql -c \"CREATE USER {username} WITH PASSWORD '{password}';\"",
+            "description": "Creates a new user",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "username",
+                    "description": "Username to create",
+                    "default": ""
+                },
+                {
+                    "name": "password",
+                    "description": "Password for the user",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create User with Privileges",
+            "command": "psql -c \"CREATE USER {username} WITH PASSWORD '{password}' CREATEDB CREATEROLE;\"",
+            "description": "Creates a user with database and role creation privileges",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "username",
+                    "description": "Username to create",
+                    "default": ""
+                },
+                {
+                    "name": "password",
+                    "description": "Password for the user",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Grant Database Privileges",
+            "command": "psql -c \"GRANT ALL PRIVILEGES ON DATABASE {database_name} TO {username};\"",
+            "description": "Grants all privileges on a database to a user",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "database_name",
+                    "description": "Name of the database",
+                    "default": ""
+                },
+                {
+                    "name": "username",
+                    "description": "Username to grant privileges to",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Grant Table Privileges",
+            "command": "psql -c \"GRANT ALL PRIVILEGES ON TABLE {table_name} TO {username};\"",
+            "description": "Grants all privileges on a table to a user",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "username",
+                    "description": "Username to grant privileges to",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Revoke Privileges",
+            "command": "psql -c \"REVOKE ALL PRIVILEGES ON DATABASE {database_name} FROM {username};\"",
+            "description": "Revokes privileges from a user",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "database_name",
+                    "description": "Name of the database",
+                    "default": ""
+                },
+                {
+                    "name": "username",
+                    "description": "Username to revoke privileges from",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Drop User",
+            "command": "psql -c \"DROP USER {username};\"",
+            "description": "Drops a user",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "username",
+                    "description": "Username to drop",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Alter User Password",
+            "command": "psql -c \"ALTER USER {username} WITH PASSWORD '{password}';\"",
+            "description": "Changes a user's password",
+            "groupName": "PostgreSQL User and Role Management",
+            "variables": [
+                {
+                    "name": "username",
+                    "description": "Username",
+                    "default": ""
+                },
+                {
+                    "name": "password",
+                    "description": "New password",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List All Tables",
+            "command": "psql -c \"\\dt\"",
+            "description": "Lists all tables in the current database",
+            "groupName": "PostgreSQL Table Management",
+            "variables": []
+        },
+        {
+            "name": "Describe Table",
+            "command": "psql -c \"\\d {table_name}\"",
+            "description": "Shows table structure and details",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Table",
+            "command": "psql -c \"CREATE TABLE {table_name} ({columns});\"",
+            "description": "Creates a new table",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to create",
+                    "default": ""
+                },
+                {
+                    "name": "columns",
+                    "description": "Column definitions (e.g., id SERIAL PRIMARY KEY, name VARCHAR(100))",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Drop Table",
+            "command": "psql -c \"DROP TABLE {table_name};\"",
+            "description": "Drops a table",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to drop",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Truncate Table",
+            "command": "psql -c \"TRUNCATE TABLE {table_name};\"",
+            "description": "Removes all rows from a table",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to truncate",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Add Column",
+            "command": "psql -c \"ALTER TABLE {table_name} ADD COLUMN {column_name} {data_type};\"",
+            "description": "Adds a column to a table",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "column_name",
+                    "description": "Name of the column to add",
+                    "default": ""
+                },
+                {
+                    "name": "data_type",
+                    "description": "Data type of the column",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Drop Column",
+            "command": "psql -c \"ALTER TABLE {table_name} DROP COLUMN {column_name};\"",
+            "description": "Drops a column from a table",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "column_name",
+                    "description": "Name of the column to drop",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Index",
+            "command": "psql -c \"CREATE INDEX {index_name} ON {table_name} ({column_name});\"",
+            "description": "Creates an index on a table column",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "index_name",
+                    "description": "Name of the index",
+                    "default": ""
+                },
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "column_name",
+                    "description": "Name of the column to index",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Drop Index",
+            "command": "psql -c \"DROP INDEX {index_name};\"",
+            "description": "Drops an index",
+            "groupName": "PostgreSQL Table Management",
+            "variables": [
+                {
+                    "name": "index_name",
+                    "description": "Name of the index to drop",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Select All Records",
+            "command": "psql -c \"SELECT * FROM {table_name};\"",
+            "description": "Selects all records from a table",
+            "groupName": "PostgreSQL Data Operations",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Select with Condition",
+            "command": "psql -c \"SELECT * FROM {table_name} WHERE {condition};\"",
+            "description": "Selects records with a condition",
+            "groupName": "PostgreSQL Data Operations",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "condition",
+                    "description": "WHERE condition (e.g., id = 1)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Insert Record",
+            "command": "psql -c \"INSERT INTO {table_name} ({columns}) VALUES ({values});\"",
+            "description": "Inserts a new record into a table",
+            "groupName": "PostgreSQL Data Operations",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "columns",
+                    "description": "Column names (e.g., name, email)",
+                    "default": ""
+                },
+                {
+                    "name": "values",
+                    "description": "Values to insert (e.g., 'John', 'john@example.com')",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Update Record",
+            "command": "psql -c \"UPDATE {table_name} SET {column} = '{value}' WHERE {condition};\"",
+            "description": "Updates records in a table",
+            "groupName": "PostgreSQL Data Operations",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "column",
+                    "description": "Column to update",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "New value",
+                    "default": ""
+                },
+                {
+                    "name": "condition",
+                    "description": "WHERE condition",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Records",
+            "command": "psql -c \"DELETE FROM {table_name} WHERE {condition};\"",
+            "description": "Deletes records from a table",
+            "groupName": "PostgreSQL Data Operations",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                },
+                {
+                    "name": "condition",
+                    "description": "WHERE condition",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Count Records",
+            "command": "psql -c \"SELECT COUNT(*) FROM {table_name};\"",
+            "description": "Counts records in a table",
+            "groupName": "PostgreSQL Data Operations",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Backup Database",
+            "command": "pg_dump -h {host} -p {port} -U {username} -d {database_name} > {backup_file}",
+            "description": "Creates a backup of a database",
+            "groupName": "PostgreSQL Backup and Restore",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to backup",
+                    "default": ""
+                },
+                {
+                    "name": "backup_file",
+                    "description": "Name of the backup file",
+                    "default": "backup.sql"
+                }
+            ]
+        },
+        {
+            "name": "Backup Database (Compressed)",
+            "command": "pg_dump -h {host} -p {port} -U {username} -d {database_name} | gzip > {backup_file}",
+            "description": "Creates a compressed backup of a database",
+            "groupName": "PostgreSQL Backup and Restore",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to backup",
+                    "default": ""
+                },
+                {
+                    "name": "backup_file",
+                    "description": "Name of the compressed backup file",
+                    "default": "backup.sql.gz"
+                }
+            ]
+        },
+        {
+            "name": "Restore Database",
+            "command": "psql -h {host} -p {port} -U {username} -d {database_name} < {backup_file}",
+            "description": "Restores a database from a backup file",
+            "groupName": "PostgreSQL Backup and Restore",
+            "variables": [
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to restore",
+                    "default": ""
+                },
+                {
+                    "name": "backup_file",
+                    "description": "Name of the backup file",
+                    "default": "backup.sql"
+                }
+            ]
+        },
+        {
+            "name": "Restore Compressed Backup",
+            "command": "gunzip -c {backup_file} | psql -h {host} -p {port} -U {username} -d {database_name}",
+            "description": "Restores a database from a compressed backup",
+            "groupName": "PostgreSQL Backup and Restore",
+            "variables": [
+                {
+                    "name": "backup_file",
+                    "description": "Name of the compressed backup file",
+                    "default": "backup.sql.gz"
+                },
+                {
+                    "name": "host",
+                    "description": "Database host",
+                    "default": "localhost"
+                },
+                {
+                    "name": "port",
+                    "description": "Database port",
+                    "default": "5432"
+                },
+                {
+                    "name": "username",
+                    "description": "Database username",
+                    "default": "postgres"
+                },
+                {
+                    "name": "database_name",
+                    "description": "Name of the database to restore",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Active Connections",
+            "command": "psql -c \"SELECT * FROM pg_stat_activity;\"",
+            "description": "Shows active database connections",
+            "groupName": "PostgreSQL Performance and Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Show Database Size",
+            "command": "psql -c \"SELECT pg_size_pretty(pg_database_size('{database_name}'));\"",
+            "description": "Shows the size of a database",
+            "groupName": "PostgreSQL Performance and Monitoring",
+            "variables": [
+                {
+                    "name": "database_name",
+                    "description": "Name of the database",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Table Sizes",
+            "command": "psql -c \"SELECT schemaname,tablename,pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) as size FROM pg_tables ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC;\"",
+            "description": "Shows sizes of all tables",
+            "groupName": "PostgreSQL Performance and Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Show Slow Queries",
+            "command": "psql -c \"SELECT query, mean_time, calls FROM pg_stat_statements ORDER BY mean_time DESC LIMIT 10;\"",
+            "description": "Shows the slowest queries",
+            "groupName": "PostgreSQL Performance and Monitoring",
+            "variables": []
+        },
+        {
+            "name": "Analyze Table",
+            "command": "psql -c \"ANALYZE {table_name};\"",
+            "description": "Updates table statistics for the query planner",
+            "groupName": "PostgreSQL Performance and Monitoring",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to analyze",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Vacuum Table",
+            "command": "psql -c \"VACUUM {table_name};\"",
+            "description": "Reclaims storage space and updates statistics",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to vacuum",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Vacuum Full Table",
+            "command": "psql -c \"VACUUM FULL {table_name};\"",
+            "description": "Performs a full vacuum on a table",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to vacuum",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Reindex Table",
+            "command": "psql -c \"REINDEX TABLE {table_name};\"",
+            "description": "Rebuilds indexes for a table",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": [
+                {
+                    "name": "table_name",
+                    "description": "Name of the table to reindex",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Database Locks",
+            "command": "psql -c \"SELECT * FROM pg_locks;\"",
+            "description": "Shows current database locks",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": []
+        },
+        {
+            "name": "Kill Connection",
+            "command": "psql -c \"SELECT pg_terminate_backend({pid});\"",
+            "description": "Terminates a database connection",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": [
+                {
+                    "name": "pid",
+                    "description": "Process ID of the connection to terminate",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show PostgreSQL Version",
+            "command": "psql -c \"SELECT version();\"",
+            "description": "Shows PostgreSQL version information",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": []
+        },
+        {
+            "name": "Show Configuration Settings",
+            "command": "psql -c \"SHOW ALL;\"",
+            "description": "Shows all configuration settings",
+            "groupName": "PostgreSQL Maintenance",
+            "variables": []
+        }
+    ]
+}

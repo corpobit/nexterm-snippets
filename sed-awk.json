@@ -1,0 +1,1004 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Sed Basic Text Operations",
+            "description": "Commands for basic text manipulation with sed"
+        },
+        {
+            "name": "Sed Pattern Matching and Substitution",
+            "description": "Commands for pattern matching and text substitution"
+        },
+        {
+            "name": "Sed Line Operations",
+            "description": "Commands for manipulating lines in text files"
+        },
+        {
+            "name": "Sed Advanced Operations",
+            "description": "Commands for advanced sed operations and scripting"
+        },
+        {
+            "name": "Awk Basic Operations",
+            "description": "Commands for basic text processing with awk"
+        },
+        {
+            "name": "Awk Field Operations",
+            "description": "Commands for working with fields and columns"
+        },
+        {
+            "name": "Awk Pattern Matching",
+            "description": "Commands for pattern matching and conditional processing"
+        },
+        {
+            "name": "Awk Mathematical Operations",
+            "description": "Commands for mathematical operations and calculations"
+        },
+        {
+            "name": "Awk Advanced Operations",
+            "description": "Commands for advanced awk operations and scripting"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Print All Lines",
+            "command": "sed -n 'p' {file}",
+            "description": "Prints all lines in a file",
+            "groupName": "Sed Basic Text Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Specific Line",
+            "command": "sed -n '{line_number}p' {file}",
+            "description": "Prints a specific line number",
+            "groupName": "Sed Basic Text Operations",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to print",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Range of Lines",
+            "command": "sed -n '{start},{end}p' {file}",
+            "description": "Prints a range of lines",
+            "groupName": "Sed Basic Text Operations",
+            "variables": [
+                {
+                    "name": "start",
+                    "description": "Starting line number",
+                    "default": "1"
+                },
+                {
+                    "name": "end",
+                    "description": "Ending line number",
+                    "default": "10"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print First N Lines",
+            "command": "sed -n '1,{n}p' {file}",
+            "description": "Prints the first N lines",
+            "groupName": "Sed Basic Text Operations",
+            "variables": [
+                {
+                    "name": "n",
+                    "description": "Number of lines to print",
+                    "default": "5"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Last N Lines",
+            "command": "sed -n '$!N;$!N;$!N;$!N;{N;p;}' {file}",
+            "description": "Prints the last N lines (example for 5 lines)",
+            "groupName": "Sed Basic Text Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Simple Text Substitution",
+            "command": "sed 's/{old_text}/{new_text}/' {file}",
+            "description": "Replaces first occurrence of text in each line",
+            "groupName": "Sed Pattern Matching and Substitution",
+            "variables": [
+                {
+                    "name": "old_text",
+                    "description": "Text to replace",
+                    "default": ""
+                },
+                {
+                    "name": "new_text",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Global Text Substitution",
+            "command": "sed 's/{old_text}/{new_text}/g' {file}",
+            "description": "Replaces all occurrences of text in each line",
+            "groupName": "Sed Pattern Matching and Substitution",
+            "variables": [
+                {
+                    "name": "old_text",
+                    "description": "Text to replace",
+                    "default": ""
+                },
+                {
+                    "name": "new_text",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Substitute with Regex",
+            "command": "sed 's/{pattern}/{replacement}/g' {file}",
+            "description": "Uses regular expressions for pattern matching",
+            "groupName": "Sed Pattern Matching and Substitution",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Regular expression pattern",
+                    "default": ""
+                },
+                {
+                    "name": "replacement",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Substitute on Specific Line",
+            "command": "sed '{line_number}s/{old_text}/{new_text}/' {file}",
+            "description": "Replaces text only on a specific line",
+            "groupName": "Sed Pattern Matching and Substitution",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to modify",
+                    "default": "1"
+                },
+                {
+                    "name": "old_text",
+                    "description": "Text to replace",
+                    "default": ""
+                },
+                {
+                    "name": "new_text",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Substitute in Range of Lines",
+            "command": "sed '{start},{end}s/{old_text}/{new_text}/g' {file}",
+            "description": "Replaces text in a range of lines",
+            "groupName": "Sed Pattern Matching and Substitution",
+            "variables": [
+                {
+                    "name": "start",
+                    "description": "Starting line number",
+                    "default": "1"
+                },
+                {
+                    "name": "end",
+                    "description": "Ending line number",
+                    "default": "10"
+                },
+                {
+                    "name": "old_text",
+                    "description": "Text to replace",
+                    "default": ""
+                },
+                {
+                    "name": "new_text",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Specific Line",
+            "command": "sed '{line_number}d' {file}",
+            "description": "Deletes a specific line",
+            "groupName": "Sed Line Operations",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to delete",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Range of Lines",
+            "command": "sed '{start},{end}d' {file}",
+            "description": "Deletes a range of lines",
+            "groupName": "Sed Line Operations",
+            "variables": [
+                {
+                    "name": "start",
+                    "description": "Starting line number",
+                    "default": "1"
+                },
+                {
+                    "name": "end",
+                    "description": "Ending line number",
+                    "default": "5"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Delete Lines Matching Pattern",
+            "command": "sed '/{pattern}/d' {file}",
+            "description": "Deletes lines matching a pattern",
+            "groupName": "Sed Line Operations",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Pattern to match",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Insert Text Before Line",
+            "command": "sed '{line_number}i\\{text}' {file}",
+            "description": "Inserts text before a specific line",
+            "groupName": "Sed Line Operations",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to insert before",
+                    "default": "1"
+                },
+                {
+                    "name": "text",
+                    "description": "Text to insert",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Append Text After Line",
+            "command": "sed '{line_number}a\\{text}' {file}",
+            "description": "Appends text after a specific line",
+            "groupName": "Sed Line Operations",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to append after",
+                    "default": "1"
+                },
+                {
+                    "name": "text",
+                    "description": "Text to append",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Replace Entire Line",
+            "command": "sed '{line_number}c\\{new_line}' {file}",
+            "description": "Replaces an entire line with new text",
+            "groupName": "Sed Line Operations",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to replace",
+                    "default": "1"
+                },
+                {
+                    "name": "new_line",
+                    "description": "New line content",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Multiple Commands",
+            "command": "sed -e '{command1}' -e '{command2}' {file}",
+            "description": "Executes multiple sed commands",
+            "groupName": "Sed Advanced Operations",
+            "variables": [
+                {
+                    "name": "command1",
+                    "description": "First sed command",
+                    "default": ""
+                },
+                {
+                    "name": "command2",
+                    "description": "Second sed command",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sed Script File",
+            "command": "sed -f {script_file} {file}",
+            "description": "Executes sed commands from a script file",
+            "groupName": "Sed Advanced Operations",
+            "variables": [
+                {
+                    "name": "script_file",
+                    "description": "Path to sed script file",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "In-Place Editing",
+            "command": "sed -i 's/{old_text}/{new_text}/g' {file}",
+            "description": "Modifies the file in place",
+            "groupName": "Sed Advanced Operations",
+            "variables": [
+                {
+                    "name": "old_text",
+                    "description": "Text to replace",
+                    "default": ""
+                },
+                {
+                    "name": "new_text",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Backup Original File",
+            "command": "sed -i.bak 's/{old_text}/{new_text}/g' {file}",
+            "description": "Creates backup before modifying file",
+            "groupName": "Sed Advanced Operations",
+            "variables": [
+                {
+                    "name": "old_text",
+                    "description": "Text to replace",
+                    "default": ""
+                },
+                {
+                    "name": "new_text",
+                    "description": "Replacement text",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print All Lines",
+            "command": "awk '{print}' {file}",
+            "description": "Prints all lines in a file",
+            "groupName": "Awk Basic Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Specific Line",
+            "command": "awk 'NR=={line_number}' {file}",
+            "description": "Prints a specific line number",
+            "groupName": "Awk Basic Operations",
+            "variables": [
+                {
+                    "name": "line_number",
+                    "description": "Line number to print",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Range of Lines",
+            "command": "awk 'NR>={start} && NR<={end}' {file}",
+            "description": "Prints a range of lines",
+            "groupName": "Awk Basic Operations",
+            "variables": [
+                {
+                    "name": "start",
+                    "description": "Starting line number",
+                    "default": "1"
+                },
+                {
+                    "name": "end",
+                    "description": "Ending line number",
+                    "default": "10"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print First N Lines",
+            "command": "awk 'NR<={n}' {file}",
+            "description": "Prints the first N lines",
+            "groupName": "Awk Basic Operations",
+            "variables": [
+                {
+                    "name": "n",
+                    "description": "Number of lines to print",
+                    "default": "5"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Last N Lines",
+            "command": "awk 'NR>FNR{print line[NR%{n}]} {line[NR%{n}]=$0}' {file}",
+            "description": "Prints the last N lines",
+            "groupName": "Awk Basic Operations",
+            "variables": [
+                {
+                    "name": "n",
+                    "description": "Number of lines to print",
+                    "default": "5"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Specific Field",
+            "command": "awk '{print ${field_number}}' {file}",
+            "description": "Prints a specific field from each line",
+            "groupName": "Awk Field Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to print",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Multiple Fields",
+            "command": "awk '{print ${field1}, ${field2}}' {file}",
+            "description": "Prints multiple fields from each line",
+            "groupName": "Awk Field Operations",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "First field number",
+                    "default": "1"
+                },
+                {
+                    "name": "field2",
+                    "description": "Second field number",
+                    "default": "2"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Last Field",
+            "command": "awk '{print $NF}' {file}",
+            "description": "Prints the last field from each line",
+            "groupName": "Awk Field Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print All Fields",
+            "command": "awk '{for(i=1;i<=NF;i++) print $i}' {file}",
+            "description": "Prints all fields from each line",
+            "groupName": "Awk Field Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Custom Field Separator",
+            "command": "awk -F'{separator}' '{print ${field_number}}' {file}",
+            "description": "Uses custom field separator",
+            "groupName": "Awk Field Operations",
+            "variables": [
+                {
+                    "name": "separator",
+                    "description": "Field separator",
+                    "default": ","
+                },
+                {
+                    "name": "field_number",
+                    "description": "Field number to print",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Print Number of Fields",
+            "command": "awk '{print NF}' {file}",
+            "description": "Prints the number of fields in each line",
+            "groupName": "Awk Field Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter Lines by Pattern",
+            "command": "awk '/{pattern}/' {file}",
+            "description": "Prints lines matching a pattern",
+            "groupName": "Awk Pattern Matching",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Pattern to match",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter by Field Value",
+            "command": "awk '${field_number} == \"{value}\"' {file}",
+            "description": "Prints lines where field equals value",
+            "groupName": "Awk Pattern Matching",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to check",
+                    "default": "1"
+                },
+                {
+                    "name": "value",
+                    "description": "Value to match",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter by Numeric Comparison",
+            "command": "awk '${field_number} {operator} {value}' {file}",
+            "description": "Prints lines where field meets numeric condition",
+            "groupName": "Awk Pattern Matching",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to check",
+                    "default": "1"
+                },
+                {
+                    "name": "operator",
+                    "description": "Comparison operator (>, <, >=, <=, ==)",
+                    "default": ">"
+                },
+                {
+                    "name": "value",
+                    "description": "Value to compare",
+                    "default": "0"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Multiple Conditions",
+            "command": "awk '${field1} == \"{value1}\" && ${field2} {operator} {value2}' {file}",
+            "description": "Prints lines meeting multiple conditions",
+            "groupName": "Awk Pattern Matching",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "First field number",
+                    "default": "1"
+                },
+                {
+                    "name": "value1",
+                    "description": "First value to match",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Second field number",
+                    "default": "2"
+                },
+                {
+                    "name": "operator",
+                    "description": "Comparison operator",
+                    "default": ">"
+                },
+                {
+                    "name": "value2",
+                    "description": "Second value to compare",
+                    "default": "0"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sum Numeric Field",
+            "command": "awk '{sum += ${field_number}} END {print sum}' {file}",
+            "description": "Sums values in a numeric field",
+            "groupName": "Awk Mathematical Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to sum",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Average Numeric Field",
+            "command": "awk '{sum += ${field_number}; count++} END {print sum/count}' {file}",
+            "description": "Calculates average of numeric field",
+            "groupName": "Awk Mathematical Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to average",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Count Lines",
+            "command": "awk 'END {print NR}' {file}",
+            "description": "Counts total number of lines",
+            "groupName": "Awk Mathematical Operations",
+            "variables": [
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Count Matching Lines",
+            "command": "awk '/{pattern}/ {count++} END {print count}' {file}",
+            "description": "Counts lines matching a pattern",
+            "groupName": "Awk Mathematical Operations",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Pattern to match",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Find Minimum Value",
+            "command": "awk 'NR==1{min=${field_number}} ${field_number}<min{min=${field_number}} END{print min}' {file}",
+            "description": "Finds minimum value in a field",
+            "groupName": "Awk Mathematical Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to check",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Find Maximum Value",
+            "command": "awk 'NR==1{max=${field_number}} ${field_number}>max{max=${field_number}} END{print max}' {file}",
+            "description": "Finds maximum value in a field",
+            "groupName": "Awk Mathematical Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to check",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Group by Field",
+            "command": "awk '{count[${field_number}]++} END {for (key in count) print key, count[key]}' {file}",
+            "description": "Groups and counts by field value",
+            "groupName": "Awk Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to group by",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sort by Field",
+            "command": "awk '{print ${field_number}, $0}' {file} | sort -n | cut -d' ' -f2-",
+            "description": "Sorts lines by a specific field",
+            "groupName": "Awk Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to sort by",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove Duplicates",
+            "command": "awk '!seen[${field_number}]++' {file}",
+            "description": "Removes duplicate lines based on a field",
+            "groupName": "Awk Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_number",
+                    "description": "Field number to check for duplicates",
+                    "default": "1"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Join Two Files",
+            "command": "awk 'FNR==NR{a[${field1}]=${field2};next} ${field3} in a{print $0, a[${field3}]}' {file1} {file2}",
+            "description": "Joins two files based on common field",
+            "groupName": "Awk Advanced Operations",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "Key field in first file",
+                    "default": "1"
+                },
+                {
+                    "name": "field2",
+                    "description": "Value field in first file",
+                    "default": "2"
+                },
+                {
+                    "name": "field3",
+                    "description": "Key field in second file",
+                    "default": "1"
+                },
+                {
+                    "name": "file1",
+                    "description": "Path to first file",
+                    "default": ""
+                },
+                {
+                    "name": "file2",
+                    "description": "Path to second file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Custom Output Format",
+            "command": "awk '{printf \"%s: %s\\n\", ${field1}, ${field2}}' {file}",
+            "description": "Formats output with custom format",
+            "groupName": "Awk Advanced Operations",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "First field to format",
+                    "default": "1"
+                },
+                {
+                    "name": "field2",
+                    "description": "Second field to format",
+                    "default": "2"
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Awk Script File",
+            "command": "awk -f {script_file} {file}",
+            "description": "Executes awk commands from a script file",
+            "groupName": "Awk Advanced Operations",
+            "variables": [
+                {
+                    "name": "script_file",
+                    "description": "Path to awk script file",
+                    "default": ""
+                },
+                {
+                    "name": "file",
+                    "description": "Path to the file",
+                    "default": ""
+                }
+            ]
+        }
+    ]
+}

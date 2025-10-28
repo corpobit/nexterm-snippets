@@ -1,0 +1,689 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Python Virtual Environment Management",
+            "description": "Commands for creating and managing Python virtual environments"
+        },
+        {
+            "name": "Pip Package Management",
+            "description": "Commands for managing Python packages with pip"
+        },
+        {
+            "name": "Python Execution and Scripting",
+            "description": "Commands for running Python scripts and applications"
+        },
+        {
+            "name": "Python Development Tools",
+            "description": "Commands for Python development tools and utilities"
+        },
+        {
+            "name": "Python Testing and Quality",
+            "description": "Commands for testing and code quality tools"
+        },
+        {
+            "name": "Python Package Building",
+            "description": "Commands for building and distributing Python packages"
+        },
+        {
+            "name": "Python Environment Management",
+            "description": "Commands for managing Python environments and versions"
+        },
+        {
+            "name": "Python Debugging and Profiling",
+            "description": "Commands for debugging and profiling Python applications"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Create Virtual Environment",
+            "command": "python -m venv {venv_name}",
+            "description": "Creates a new Python virtual environment",
+            "groupName": "Python Virtual Environment Management",
+            "variables": [
+                {
+                    "name": "venv_name",
+                    "description": "Name of the virtual environment",
+                    "default": "venv"
+                }
+            ]
+        },
+        {
+            "name": "Activate Virtual Environment (Linux/Mac)",
+            "command": "source {venv_name}/bin/activate",
+            "description": "Activates a virtual environment on Linux/Mac",
+            "groupName": "Python Virtual Environment Management",
+            "variables": [
+                {
+                    "name": "venv_name",
+                    "description": "Name of the virtual environment",
+                    "default": "venv"
+                }
+            ]
+        },
+        {
+            "name": "Activate Virtual Environment (Windows)",
+            "command": "{venv_name}\\Scripts\\activate",
+            "description": "Activates a virtual environment on Windows",
+            "groupName": "Python Virtual Environment Management",
+            "variables": [
+                {
+                    "name": "venv_name",
+                    "description": "Name of the virtual environment",
+                    "default": "venv"
+                }
+            ]
+        },
+        {
+            "name": "Deactivate Virtual Environment",
+            "command": "deactivate",
+            "description": "Deactivates the current virtual environment",
+            "groupName": "Python Virtual Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Remove Virtual Environment",
+            "command": "rm -rf {venv_name}",
+            "description": "Removes a virtual environment directory",
+            "groupName": "Python Virtual Environment Management",
+            "variables": [
+                {
+                    "name": "venv_name",
+                    "description": "Name of the virtual environment to remove",
+                    "default": "venv"
+                }
+            ]
+        },
+        {
+            "name": "List Virtual Environment Packages",
+            "command": "pip list",
+            "description": "Lists all packages installed in the current environment",
+            "groupName": "Python Virtual Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Freeze Requirements",
+            "command": "pip freeze > requirements.txt",
+            "description": "Creates a requirements.txt file with current packages",
+            "groupName": "Python Virtual Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Install from Requirements",
+            "command": "pip install -r requirements.txt",
+            "description": "Installs packages from requirements.txt",
+            "groupName": "Python Virtual Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Install Package",
+            "command": "pip install {package_name}",
+            "description": "Installs a Python package",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to install",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Specific Version",
+            "command": "pip install {package_name}=={version}",
+            "description": "Installs a specific version of a package",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package",
+                    "default": ""
+                },
+                {
+                    "name": "version",
+                    "description": "Version to install (e.g., 1.2.3)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Package with Constraints",
+            "command": "pip install {package_name}>={min_version},<{max_version}",
+            "description": "Installs a package with version constraints",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package",
+                    "default": ""
+                },
+                {
+                    "name": "min_version",
+                    "description": "Minimum version",
+                    "default": ""
+                },
+                {
+                    "name": "max_version",
+                    "description": "Maximum version",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Package in Development Mode",
+            "command": "pip install -e {package_path}",
+            "description": "Installs a package in editable/development mode",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_path",
+                    "description": "Path to the package directory",
+                    "default": "."
+                }
+            ]
+        },
+        {
+            "name": "Uninstall Package",
+            "command": "pip uninstall {package_name}",
+            "description": "Uninstalls a Python package",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to uninstall",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Uninstall All Packages",
+            "command": "pip freeze | xargs pip uninstall -y",
+            "description": "Uninstalls all packages in the current environment",
+            "groupName": "Pip Package Management",
+            "variables": []
+        },
+        {
+            "name": "Upgrade Package",
+            "command": "pip install --upgrade {package_name}",
+            "description": "Upgrades a package to the latest version",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to upgrade",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Upgrade All Packages",
+            "command": "pip list --outdated | cut -d ' ' -f1 | xargs -n1 pip install -U",
+            "description": "Upgrades all outdated packages",
+            "groupName": "Pip Package Management",
+            "variables": []
+        },
+        {
+            "name": "Show Package Info",
+            "command": "pip show {package_name}",
+            "description": "Shows detailed information about a package",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Search Packages",
+            "command": "pip search {search_term}",
+            "description": "Searches for packages in PyPI",
+            "groupName": "Pip Package Management",
+            "variables": [
+                {
+                    "name": "search_term",
+                    "description": "Search term for packages",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Check Package Dependencies",
+            "command": "pip check",
+            "description": "Checks for broken dependencies",
+            "groupName": "Pip Package Management",
+            "variables": []
+        },
+        {
+            "name": "Run Python Script",
+            "command": "python {script_name}",
+            "description": "Runs a Python script",
+            "groupName": "Python Execution and Scripting",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Python Script with Arguments",
+            "command": "python {script_name} {arguments}",
+            "description": "Runs a Python script with command line arguments",
+            "groupName": "Python Execution and Scripting",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                },
+                {
+                    "name": "arguments",
+                    "description": "Command line arguments",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Python Module",
+            "command": "python -m {module_name}",
+            "description": "Runs a Python module as a script",
+            "groupName": "Python Execution and Scripting",
+            "variables": [
+                {
+                    "name": "module_name",
+                    "description": "Name of the Python module",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Python Interactive Shell",
+            "command": "python",
+            "description": "Starts an interactive Python shell",
+            "groupName": "Python Execution and Scripting",
+            "variables": []
+        },
+        {
+            "name": "Run Python with Optimizations",
+            "command": "python -O {script_name}",
+            "description": "Runs Python with optimizations enabled",
+            "groupName": "Python Execution and Scripting",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Python with Verbose Output",
+            "command": "python -v {script_name}",
+            "description": "Runs Python with verbose output",
+            "groupName": "Python Execution and Scripting",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Black Code Formatter",
+            "command": "pip install black",
+            "description": "Installs Black code formatter",
+            "groupName": "Python Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Format Code with Black",
+            "command": "black {file_or_directory}",
+            "description": "Formats Python code using Black",
+            "groupName": "Python Development Tools",
+            "variables": [
+                {
+                    "name": "file_or_directory",
+                    "description": "File or directory to format",
+                    "default": "."
+                }
+            ]
+        },
+        {
+            "name": "Install Flake8 Linter",
+            "command": "pip install flake8",
+            "description": "Installs Flake8 linter",
+            "groupName": "Python Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Lint Code with Flake8",
+            "command": "flake8 {file_or_directory}",
+            "description": "Lints Python code using Flake8",
+            "groupName": "Python Development Tools",
+            "variables": [
+                {
+                    "name": "file_or_directory",
+                    "description": "File or directory to lint",
+                    "default": "."
+                }
+            ]
+        },
+        {
+            "name": "Install MyPy Type Checker",
+            "command": "pip install mypy",
+            "description": "Installs MyPy static type checker",
+            "groupName": "Python Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Type Check with MyPy",
+            "command": "mypy {file_or_directory}",
+            "description": "Performs static type checking using MyPy",
+            "groupName": "Python Development Tools",
+            "variables": [
+                {
+                    "name": "file_or_directory",
+                    "description": "File or directory to type check",
+                    "default": "."
+                }
+            ]
+        },
+        {
+            "name": "Install Pre-commit Hooks",
+            "command": "pip install pre-commit",
+            "description": "Installs pre-commit hooks framework",
+            "groupName": "Python Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Install Pre-commit Hooks",
+            "command": "pre-commit install",
+            "description": "Installs pre-commit hooks in the repository",
+            "groupName": "Python Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Run Pre-commit Hooks",
+            "command": "pre-commit run --all-files",
+            "description": "Runs pre-commit hooks on all files",
+            "groupName": "Python Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Install Pytest",
+            "command": "pip install pytest",
+            "description": "Installs pytest testing framework",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Run Tests with Pytest",
+            "command": "pytest",
+            "description": "Runs all tests using pytest",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Run Specific Test File",
+            "command": "pytest {test_file}",
+            "description": "Runs tests in a specific file",
+            "groupName": "Python Testing and Quality",
+            "variables": [
+                {
+                    "name": "test_file",
+                    "description": "Name of the test file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Tests with Coverage",
+            "command": "pytest --cov={package_name}",
+            "description": "Runs tests with coverage reporting",
+            "groupName": "Python Testing and Quality",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to analyze",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Tests Verbosely",
+            "command": "pytest -v",
+            "description": "Runs tests with verbose output",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Install Coverage Tool",
+            "command": "pip install coverage",
+            "description": "Installs coverage.py for code coverage analysis",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Run Coverage Analysis",
+            "command": "coverage run -m pytest",
+            "description": "Runs tests with coverage analysis",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Generate Coverage Report",
+            "command": "coverage report",
+            "description": "Generates a coverage report",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Generate HTML Coverage Report",
+            "command": "coverage html",
+            "description": "Generates an HTML coverage report",
+            "groupName": "Python Testing and Quality",
+            "variables": []
+        },
+        {
+            "name": "Build Package",
+            "command": "python -m build",
+            "description": "Builds a Python package for distribution",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Install Build Tools",
+            "command": "pip install build",
+            "description": "Installs the build package for building Python packages",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Install Twine",
+            "command": "pip install twine",
+            "description": "Installs Twine for uploading packages to PyPI",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Upload Package to PyPI",
+            "command": "twine upload dist/*",
+            "description": "Uploads built packages to PyPI",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Upload Package to Test PyPI",
+            "command": "twine upload --repository testpypi dist/*",
+            "description": "Uploads built packages to Test PyPI",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Check Package Distribution",
+            "command": "twine check dist/*",
+            "description": "Checks package distribution files",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Install Setuptools",
+            "command": "pip install setuptools wheel",
+            "description": "Installs setuptools and wheel for package building",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Build Package with Setuptools",
+            "command": "python setup.py sdist bdist_wheel",
+            "description": "Builds source and wheel distributions",
+            "groupName": "Python Package Building",
+            "variables": []
+        },
+        {
+            "name": "Check Python Version",
+            "command": "python --version",
+            "description": "Shows the current Python version",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Check Pip Version",
+            "command": "pip --version",
+            "description": "Shows the current pip version",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Upgrade Pip",
+            "command": "pip install --upgrade pip",
+            "description": "Upgrades pip to the latest version",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Show Python Path",
+            "command": "python -c \"import sys; print(sys.path)\"",
+            "description": "Shows the Python module search path",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Show Installed Packages",
+            "command": "pip list",
+            "description": "Lists all installed packages",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Show Outdated Packages",
+            "command": "pip list --outdated",
+            "description": "Shows packages that have newer versions available",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Clear Pip Cache",
+            "command": "pip cache purge",
+            "description": "Clears the pip cache",
+            "groupName": "Python Environment Management",
+            "variables": []
+        },
+        {
+            "name": "Run Python with Debugger",
+            "command": "python -m pdb {script_name}",
+            "description": "Runs a Python script with the debugger",
+            "groupName": "Python Debugging and Profiling",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Profile Python Script",
+            "command": "python -m cProfile {script_name}",
+            "description": "Profiles a Python script using cProfile",
+            "groupName": "Python Debugging and Profiling",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Profile with Line Profiler",
+            "command": "python -m line_profiler {script_name}",
+            "description": "Profiles a Python script line by line",
+            "groupName": "Python Debugging and Profiling",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Line Profiler",
+            "command": "pip install line_profiler",
+            "description": "Installs line_profiler for line-by-line profiling",
+            "groupName": "Python Debugging and Profiling",
+            "variables": []
+        },
+        {
+            "name": "Memory Profile Script",
+            "command": "python -m memory_profiler {script_name}",
+            "description": "Profiles memory usage of a Python script",
+            "groupName": "Python Debugging and Profiling",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Memory Profiler",
+            "command": "pip install memory_profiler",
+            "description": "Installs memory_profiler for memory usage analysis",
+            "groupName": "Python Debugging and Profiling",
+            "variables": []
+        },
+        {
+            "name": "Run with Warnings",
+            "command": "python -W default {script_name}",
+            "description": "Runs Python with warnings enabled",
+            "groupName": "Python Debugging and Profiling",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run with All Warnings",
+            "command": "python -W all {script_name}",
+            "description": "Runs Python with all warnings enabled",
+            "groupName": "Python Debugging and Profiling",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the Python script",
+                    "default": ""
+                }
+            ]
+        }
+    ]
+}

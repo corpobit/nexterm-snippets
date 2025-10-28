@@ -1,0 +1,921 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "JQ Basic Operations",
+            "description": "Commands for basic JSON processing with jq"
+        },
+        {
+            "name": "JQ Filtering and Selection",
+            "description": "Commands for filtering and selecting JSON data"
+        },
+        {
+            "name": "JQ Array Operations",
+            "description": "Commands for working with JSON arrays"
+        },
+        {
+            "name": "JQ Object Operations",
+            "description": "Commands for working with JSON objects"
+        },
+        {
+            "name": "JQ String Operations",
+            "description": "Commands for string manipulation in JSON"
+        },
+        {
+            "name": "JQ Mathematical Operations",
+            "description": "Commands for mathematical operations on JSON data"
+        },
+        {
+            "name": "JQ Conditional Operations",
+            "description": "Commands for conditional processing of JSON data"
+        },
+        {
+            "name": "JQ Advanced Operations",
+            "description": "Commands for advanced JSON processing and transformation"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Pretty Print JSON",
+            "command": "jq '.' {json_file}",
+            "description": "Pretty prints JSON data",
+            "groupName": "JQ Basic Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Compact JSON",
+            "command": "jq -c '.' {json_file}",
+            "description": "Outputs compact JSON without whitespace",
+            "groupName": "JQ Basic Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Specific Field",
+            "command": "jq '.{field_name}' {json_file}",
+            "description": "Gets a specific field from JSON object",
+            "groupName": "JQ Basic Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Name of the field to extract",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Nested Field",
+            "command": "jq '.{field1}.{field2}' {json_file}",
+            "description": "Gets a nested field from JSON object",
+            "groupName": "JQ Basic Operations",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "First level field name",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Second level field name",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Array Element",
+            "command": "jq '.[{index}]' {json_file}",
+            "description": "Gets an element from JSON array by index",
+            "groupName": "JQ Basic Operations",
+            "variables": [
+                {
+                    "name": "index",
+                    "description": "Array index (0-based)",
+                    "default": "0"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get All Array Elements",
+            "command": "jq '.[]' {json_file}",
+            "description": "Gets all elements from JSON array",
+            "groupName": "JQ Basic Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter by Field Value",
+            "command": "jq '.[] | select(.{field_name} == \"{value}\")' {json_file}",
+            "description": "Filters array elements by field value",
+            "groupName": "JQ Filtering and Selection",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to filter by",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value to match",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter by Numeric Value",
+            "command": "jq '.[] | select(.{field_name} {operator} {value})' {json_file}",
+            "description": "Filters array elements by numeric comparison",
+            "groupName": "JQ Filtering and Selection",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to filter by",
+                    "default": ""
+                },
+                {
+                    "name": "operator",
+                    "description": "Comparison operator (>, <, >=, <=, ==)",
+                    "default": ">"
+                },
+                {
+                    "name": "value",
+                    "description": "Numeric value to compare",
+                    "default": "0"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter by Multiple Conditions",
+            "command": "jq '.[] | select(.{field1} == \"{value1}\" and .{field2} {operator} {value2})' {json_file}",
+            "description": "Filters array elements by multiple conditions",
+            "groupName": "JQ Filtering and Selection",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "First field name",
+                    "default": ""
+                },
+                {
+                    "name": "value1",
+                    "description": "First field value",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Second field name",
+                    "default": ""
+                },
+                {
+                    "name": "operator",
+                    "description": "Comparison operator",
+                    "default": ">"
+                },
+                {
+                    "name": "value2",
+                    "description": "Second field value",
+                    "default": "0"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Filter by Field Existence",
+            "command": "jq '.[] | select(has(\"{field_name}\"))' {json_file}",
+            "description": "Filters elements that have a specific field",
+            "groupName": "JQ Filtering and Selection",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to check for",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Array Length",
+            "command": "jq 'length' {json_file}",
+            "description": "Gets the length of an array",
+            "groupName": "JQ Array Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Array Range",
+            "command": "jq '.[{start}:{end}]' {json_file}",
+            "description": "Gets a range of elements from an array",
+            "groupName": "JQ Array Operations",
+            "variables": [
+                {
+                    "name": "start",
+                    "description": "Start index",
+                    "default": "0"
+                },
+                {
+                    "name": "end",
+                    "description": "End index",
+                    "default": "5"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sort Array",
+            "command": "jq 'sort' {json_file}",
+            "description": "Sorts an array",
+            "groupName": "JQ Array Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sort Array by Field",
+            "command": "jq 'sort_by(.{field_name})' {json_file}",
+            "description": "Sorts an array by a specific field",
+            "groupName": "JQ Array Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to sort by",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Reverse Array",
+            "command": "jq 'reverse' {json_file}",
+            "description": "Reverses the order of array elements",
+            "groupName": "JQ Array Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Unique Array Elements",
+            "command": "jq 'unique' {json_file}",
+            "description": "Removes duplicate elements from an array",
+            "groupName": "JQ Array Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Object Keys",
+            "command": "jq 'keys' {json_file}",
+            "description": "Gets all keys from a JSON object",
+            "groupName": "JQ Object Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Object Values",
+            "command": "jq '.[]' {json_file}",
+            "description": "Gets all values from a JSON object",
+            "groupName": "JQ Object Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Object Entries",
+            "command": "jq 'to_entries' {json_file}",
+            "description": "Converts object to array of key-value pairs",
+            "groupName": "JQ Object Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create Object from Entries",
+            "command": "jq 'from_entries' {json_file}",
+            "description": "Converts array of key-value pairs to object",
+            "groupName": "JQ Object Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Add Field to Object",
+            "command": "jq '. + {\"{field_name}\": \"{value}\"}' {json_file}",
+            "description": "Adds a new field to a JSON object",
+            "groupName": "JQ Object Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Name of the field to add",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Value for the new field",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove Field from Object",
+            "command": "jq 'del(.{field_name})' {json_file}",
+            "description": "Removes a field from a JSON object",
+            "groupName": "JQ Object Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Name of the field to remove",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Convert to String",
+            "command": "jq 'tostring' {json_file}",
+            "description": "Converts JSON value to string",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Convert from String",
+            "command": "jq 'fromjson' {json_file}",
+            "description": "Converts string to JSON value",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "String Length",
+            "command": "jq 'length' {json_file}",
+            "description": "Gets the length of a string",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "String Substring",
+            "command": "jq '.[{start}:{end}]' {json_file}",
+            "description": "Gets a substring from a string",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "start",
+                    "description": "Start position",
+                    "default": "0"
+                },
+                {
+                    "name": "end",
+                    "description": "End position",
+                    "default": "5"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "String Split",
+            "command": "jq 'split(\"{delimiter}\")' {json_file}",
+            "description": "Splits a string by delimiter",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "delimiter",
+                    "description": "Delimiter to split by",
+                    "default": ","
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "String Join",
+            "command": "jq 'join(\"{delimiter}\")' {json_file}",
+            "description": "Joins array elements into a string",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "delimiter",
+                    "description": "Delimiter to join with",
+                    "default": ","
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "String Replace",
+            "command": "jq 'gsub(\"{pattern}\"; \"{replacement}\")' {json_file}",
+            "description": "Replaces pattern in string with replacement",
+            "groupName": "JQ String Operations",
+            "variables": [
+                {
+                    "name": "pattern",
+                    "description": "Pattern to replace",
+                    "default": ""
+                },
+                {
+                    "name": "replacement",
+                    "description": "Replacement string",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Mathematical Addition",
+            "command": "jq '. + {value}' {json_file}",
+            "description": "Adds a value to JSON number",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "value",
+                    "description": "Value to add",
+                    "default": "1"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Mathematical Subtraction",
+            "command": "jq '. - {value}' {json_file}",
+            "description": "Subtracts a value from JSON number",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "value",
+                    "description": "Value to subtract",
+                    "default": "1"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Mathematical Multiplication",
+            "command": "jq '. * {value}' {json_file}",
+            "description": "Multiplies JSON number by a value",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "value",
+                    "description": "Value to multiply by",
+                    "default": "2"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Mathematical Division",
+            "command": "jq '. / {value}' {json_file}",
+            "description": "Divides JSON number by a value",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "value",
+                    "description": "Value to divide by",
+                    "default": "2"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Mathematical Modulo",
+            "command": "jq '. % {value}' {json_file}",
+            "description": "Gets remainder of division",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "value",
+                    "description": "Value to divide by",
+                    "default": "2"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Sum Array",
+            "command": "jq 'add' {json_file}",
+            "description": "Sums all numbers in an array",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Average Array",
+            "command": "jq 'add / length' {json_file}",
+            "description": "Calculates average of numbers in an array",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Minimum Value",
+            "command": "jq 'min' {json_file}",
+            "description": "Gets minimum value from array",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Maximum Value",
+            "command": "jq 'max' {json_file}",
+            "description": "Gets maximum value from array",
+            "groupName": "JQ Mathematical Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Conditional Value",
+            "command": "jq 'if .{field_name} then \"{true_value}\" else \"{false_value}\" end' {json_file}",
+            "description": "Returns different values based on condition",
+            "groupName": "JQ Conditional Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to check",
+                    "default": ""
+                },
+                {
+                    "name": "true_value",
+                    "description": "Value if condition is true",
+                    "default": "yes"
+                },
+                {
+                    "name": "false_value",
+                    "description": "Value if condition is false",
+                    "default": "no"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Default Value",
+            "command": "jq '.{field_name} // \"{default_value}\"' {json_file}",
+            "description": "Uses default value if field is null",
+            "groupName": "JQ Conditional Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to check",
+                    "default": ""
+                },
+                {
+                    "name": "default_value",
+                    "description": "Default value to use",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Check if Field Exists",
+            "command": "jq 'has(\"{field_name}\")' {json_file}",
+            "description": "Checks if field exists in object",
+            "groupName": "JQ Conditional Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to check",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Check if Value is Null",
+            "command": "jq '.{field_name} == null' {json_file}",
+            "description": "Checks if field value is null",
+            "groupName": "JQ Conditional Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to check",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Transform Object",
+            "command": "jq '.{{field_name}: .{field_name} | {transformation}}' {json_file}",
+            "description": "Transforms a field value",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to transform",
+                    "default": ""
+                },
+                {
+                    "name": "transformation",
+                    "description": "Transformation to apply (e.g., length, tostring)",
+                    "default": "length"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Group by Field",
+            "command": "jq 'group_by(.{field_name})' {json_file}",
+            "description": "Groups array elements by field value",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to group by",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Flatten Array",
+            "command": "jq 'flatten' {json_file}",
+            "description": "Flattens nested arrays",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Map Function",
+            "command": "jq 'map(.{field_name})' {json_file}",
+            "description": "Maps function over array elements",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to extract",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Reduce Array",
+            "command": "jq 'reduce .[] as $item (0; . + $item.{field_name})' {json_file}",
+            "description": "Reduces array to a single value",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Field name to sum",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Create New Object",
+            "command": "jq '{{new_field1}: .{field1}, {new_field2}: .{field2}}' {json_file}",
+            "description": "Creates a new object with selected fields",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "new_field1",
+                    "description": "Name for first new field",
+                    "default": ""
+                },
+                {
+                    "name": "field1",
+                    "description": "Source field for first new field",
+                    "default": ""
+                },
+                {
+                    "name": "new_field2",
+                    "description": "Name for second new field",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Source field for second new field",
+                    "default": ""
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Merge Objects",
+            "command": "jq '. * {merge_object}' {json_file}",
+            "description": "Merges current object with another object",
+            "groupName": "JQ Advanced Operations",
+            "variables": [
+                {
+                    "name": "merge_object",
+                    "description": "Object to merge with",
+                    "default": "{\"key\": \"value\"}"
+                },
+                {
+                    "name": "json_file",
+                    "description": "Path to JSON file or '-' for stdin",
+                    "default": ""
+                }
+            ]
+        }
+    ]
+}

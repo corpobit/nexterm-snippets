@@ -1,0 +1,707 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Curl Basic HTTP Requests",
+            "description": "Commands for basic HTTP requests with curl"
+        },
+        {
+            "name": "Curl Authentication",
+            "description": "Commands for authenticated HTTP requests"
+        },
+        {
+            "name": "Curl Headers and Options",
+            "description": "Commands for customizing HTTP headers and request options"
+        },
+        {
+            "name": "Curl File Operations",
+            "description": "Commands for uploading and downloading files"
+        },
+        {
+            "name": "Curl API Testing",
+            "description": "Commands for testing REST APIs and web services"
+        },
+        {
+            "name": "Curl Debugging and Verbose Output",
+            "description": "Commands for debugging HTTP requests and responses"
+        },
+        {
+            "name": "Curl SSL/TLS Operations",
+            "description": "Commands for HTTPS and SSL certificate operations"
+        },
+        {
+            "name": "Curl Performance Testing",
+            "description": "Commands for performance testing and benchmarking"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "GET Request",
+            "command": "curl {url}",
+            "description": "Makes a GET request to a URL",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "POST Request",
+            "command": "curl -X POST {url}",
+            "description": "Makes a POST request to a URL",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "PUT Request",
+            "command": "curl -X PUT {url}",
+            "description": "Makes a PUT request to a URL",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "DELETE Request",
+            "command": "curl -X DELETE {url}",
+            "description": "Makes a DELETE request to a URL",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "PATCH Request",
+            "command": "curl -X PATCH {url}",
+            "description": "Makes a PATCH request to a URL",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "POST with Data",
+            "command": "curl -X POST -d \"{data}\" {url}",
+            "description": "Makes a POST request with data",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "data",
+                    "description": "Data to send",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "POST JSON Data",
+            "command": "curl -X POST -H \"Content-Type: application/json\" -d '{json_data}' {url}",
+            "description": "Makes a POST request with JSON data",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "json_data",
+                    "description": "JSON data to send",
+                    "default": "{\"key\": \"value\"}"
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "POST Form Data",
+            "command": "curl -X POST -d \"{field1}={value1}&{field2}={value2}\" {url}",
+            "description": "Makes a POST request with form data",
+            "groupName": "Curl Basic HTTP Requests",
+            "variables": [
+                {
+                    "name": "field1",
+                    "description": "First form field name",
+                    "default": "username"
+                },
+                {
+                    "name": "value1",
+                    "description": "First form field value",
+                    "default": ""
+                },
+                {
+                    "name": "field2",
+                    "description": "Second form field name",
+                    "default": "password"
+                },
+                {
+                    "name": "value2",
+                    "description": "Second form field value",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Basic Authentication",
+            "command": "curl -u {username}:{password} {url}",
+            "description": "Makes a request with basic authentication",
+            "groupName": "Curl Authentication",
+            "variables": [
+                {
+                    "name": "username",
+                    "description": "Username for authentication",
+                    "default": ""
+                },
+                {
+                    "name": "password",
+                    "description": "Password for authentication",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Bearer Token Authentication",
+            "command": "curl -H \"Authorization: Bearer {token}\" {url}",
+            "description": "Makes a request with bearer token authentication",
+            "groupName": "Curl Authentication",
+            "variables": [
+                {
+                    "name": "token",
+                    "description": "Bearer token",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "API Key Authentication",
+            "command": "curl -H \"X-API-Key: {api_key}\" {url}",
+            "description": "Makes a request with API key authentication",
+            "groupName": "Curl Authentication",
+            "variables": [
+                {
+                    "name": "api_key",
+                    "description": "API key",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Custom Header",
+            "command": "curl -H \"{header_name}: {header_value}\" {url}",
+            "description": "Makes a request with a custom header",
+            "groupName": "Curl Headers and Options",
+            "variables": [
+                {
+                    "name": "header_name",
+                    "description": "Header name",
+                    "default": "User-Agent"
+                },
+                {
+                    "name": "header_value",
+                    "description": "Header value",
+                    "default": "MyApp/1.0"
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Multiple Headers",
+            "command": "curl -H \"{header1}: {value1}\" -H \"{header2}: {value2}\" {url}",
+            "description": "Makes a request with multiple headers",
+            "groupName": "Curl Headers and Options",
+            "variables": [
+                {
+                    "name": "header1",
+                    "description": "First header name",
+                    "default": "Content-Type"
+                },
+                {
+                    "name": "value1",
+                    "description": "First header value",
+                    "default": "application/json"
+                },
+                {
+                    "name": "header2",
+                    "description": "Second header name",
+                    "default": "Accept"
+                },
+                {
+                    "name": "value2",
+                    "description": "Second header value",
+                    "default": "application/json"
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Follow Redirects",
+            "command": "curl -L {url}",
+            "description": "Makes a request and follows redirects",
+            "groupName": "Curl Headers and Options",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set User Agent",
+            "command": "curl -A \"{user_agent}\" {url}",
+            "description": "Sets a custom user agent",
+            "groupName": "Curl Headers and Options",
+            "variables": [
+                {
+                    "name": "user_agent",
+                    "description": "User agent string",
+                    "default": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set Timeout",
+            "command": "curl --connect-timeout {timeout} {url}",
+            "description": "Sets connection timeout",
+            "groupName": "Curl Headers and Options",
+            "variables": [
+                {
+                    "name": "timeout",
+                    "description": "Timeout in seconds",
+                    "default": "30"
+                },
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Download File",
+            "command": "curl -O {url}",
+            "description": "Downloads a file from a URL",
+            "groupName": "Curl File Operations",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL of the file to download",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Download File with Custom Name",
+            "command": "curl -o {filename} {url}",
+            "description": "Downloads a file with a custom filename",
+            "groupName": "Curl File Operations",
+            "variables": [
+                {
+                    "name": "filename",
+                    "description": "Name for the downloaded file",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL of the file to download",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Upload File",
+            "command": "curl -F \"file=@{file_path}\" {url}",
+            "description": "Uploads a file to a URL",
+            "groupName": "Curl File Operations",
+            "variables": [
+                {
+                    "name": "file_path",
+                    "description": "Path to the file to upload",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to upload to",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Upload File with Field Name",
+            "command": "curl -F \"{field_name}=@{file_path}\" {url}",
+            "description": "Uploads a file with a specific field name",
+            "groupName": "Curl File Operations",
+            "variables": [
+                {
+                    "name": "field_name",
+                    "description": "Form field name",
+                    "default": "upload"
+                },
+                {
+                    "name": "file_path",
+                    "description": "Path to the file to upload",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "URL to upload to",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Resume Download",
+            "command": "curl -C - -O {url}",
+            "description": "Resumes a previously interrupted download",
+            "groupName": "Curl File Operations",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL of the file to download",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Headers Only",
+            "command": "curl -I {url}",
+            "description": "Shows only HTTP headers",
+            "groupName": "Curl API Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Headers and Body",
+            "command": "curl -i {url}",
+            "description": "Shows both headers and response body",
+            "groupName": "Curl API Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Silent Mode",
+            "command": "curl -s {url}",
+            "description": "Makes a request in silent mode (no progress bar)",
+            "groupName": "Curl API Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Response Code Only",
+            "command": "curl -s -o /dev/null -w \"%{http_code}\" {url}",
+            "description": "Shows only the HTTP response code",
+            "groupName": "Curl API Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Test API Endpoint",
+            "command": "curl -X {method} -H \"Content-Type: application/json\" -d '{json_data}' {url}",
+            "description": "Tests an API endpoint with JSON data",
+            "groupName": "Curl API Testing",
+            "variables": [
+                {
+                    "name": "method",
+                    "description": "HTTP method (GET, POST, PUT, DELETE)",
+                    "default": "POST"
+                },
+                {
+                    "name": "json_data",
+                    "description": "JSON data to send",
+                    "default": "{\"key\": \"value\"}"
+                },
+                {
+                    "name": "url",
+                    "description": "API endpoint URL",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Verbose Output",
+            "command": "curl -v {url}",
+            "description": "Shows verbose output including request and response details",
+            "groupName": "Curl Debugging and Verbose Output",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Very Verbose Output",
+            "command": "curl -vv {url}",
+            "description": "Shows very verbose output with more details",
+            "groupName": "Curl Debugging and Verbose Output",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Request Headers",
+            "command": "curl -D - {url}",
+            "description": "Shows request headers in the output",
+            "groupName": "Curl Debugging and Verbose Output",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Timing Information",
+            "command": "curl -w \"@curl-format.txt\" {url}",
+            "description": "Shows detailed timing information",
+            "groupName": "Curl Debugging and Verbose Output",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show Response Time",
+            "command": "curl -w \"Time: %{time_total}s\\n\" -o /dev/null -s {url}",
+            "description": "Shows only the response time",
+            "groupName": "Curl Debugging and Verbose Output",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Ignore SSL Certificate",
+            "command": "curl -k {url}",
+            "description": "Ignores SSL certificate verification",
+            "groupName": "Curl SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "HTTPS URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Use Specific SSL Version",
+            "command": "curl --sslv3 {url}",
+            "description": "Uses SSL version 3",
+            "groupName": "Curl SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "HTTPS URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Use TLS Version",
+            "command": "curl --tlsv1.2 {url}",
+            "description": "Uses TLS version 1.2",
+            "groupName": "Curl SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "HTTPS URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Show SSL Certificate Info",
+            "command": "curl -vI {url}",
+            "description": "Shows SSL certificate information",
+            "groupName": "Curl SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "HTTPS URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Use Client Certificate",
+            "command": "curl --cert {cert_file} --key {key_file} {url}",
+            "description": "Uses a client certificate for authentication",
+            "groupName": "Curl SSL/TLS Operations",
+            "variables": [
+                {
+                    "name": "cert_file",
+                    "description": "Client certificate file path",
+                    "default": ""
+                },
+                {
+                    "name": "key_file",
+                    "description": "Client private key file path",
+                    "default": ""
+                },
+                {
+                    "name": "url",
+                    "description": "HTTPS URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Multiple Requests",
+            "command": "curl -w \"Request %{url_effective}: %{time_total}s\\n\" -o /dev/null -s {url1} {url2}",
+            "description": "Makes multiple requests and shows timing for each",
+            "groupName": "Curl Performance Testing",
+            "variables": [
+                {
+                    "name": "url1",
+                    "description": "First URL to request",
+                    "default": ""
+                },
+                {
+                    "name": "url2",
+                    "description": "Second URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Concurrent Requests",
+            "command": "curl -w \"%{time_total}s\\n\" -o /dev/null -s {url} &",
+            "description": "Makes concurrent requests (run multiple times)",
+            "groupName": "Curl Performance Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to request",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Load Test",
+            "command": "for i in {1..10}; do curl -s -o /dev/null -w \"Request $i: %{time_total}s\\n\" {url}; done",
+            "description": "Performs a simple load test with 10 requests",
+            "groupName": "Curl Performance Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to test",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Bandwidth Test",
+            "command": "curl -w \"Downloaded: %{size_download} bytes in %{time_total}s (%{speed_download} bytes/sec)\\n\" -o /dev/null -s {url}",
+            "description": "Tests download bandwidth",
+            "groupName": "Curl Performance Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to test",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Connection Test",
+            "command": "curl -w \"Connect: %{time_connect}s, Total: %{time_total}s\\n\" -o /dev/null -s {url}",
+            "description": "Tests connection and total time",
+            "groupName": "Curl Performance Testing",
+            "variables": [
+                {
+                    "name": "url",
+                    "description": "URL to test",
+                    "default": ""
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,685 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "NPM Package Management",
+            "description": "Commands for managing npm packages and dependencies"
+        },
+        {
+            "name": "NPM Scripts and Execution",
+            "description": "Commands for running npm scripts and executing Node.js applications"
+        },
+        {
+            "name": "NPM Registry Management",
+            "description": "Commands for managing npm registries and publishing"
+        },
+        {
+            "name": "Node.js Process Management",
+            "description": "Commands for managing Node.js processes and debugging"
+        },
+        {
+            "name": "Node.js Development Tools",
+            "description": "Commands for development tools and utilities"
+        },
+        {
+            "name": "NPM Configuration",
+            "description": "Commands for configuring npm settings"
+        },
+        {
+            "name": "NPM Security and Auditing",
+            "description": "Commands for security auditing and vulnerability management"
+        },
+        {
+            "name": "NPM Workspace Management",
+            "description": "Commands for managing npm workspaces and monorepos"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Install Package",
+            "command": "npm install {package_name}",
+            "description": "Installs a package and adds it to dependencies",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to install",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Package as Dev Dependency",
+            "command": "npm install --save-dev {package_name}",
+            "description": "Installs a package as a development dependency",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to install",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Package Globally",
+            "command": "npm install -g {package_name}",
+            "description": "Installs a package globally",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to install",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install All Dependencies",
+            "command": "npm install",
+            "description": "Installs all dependencies from package.json",
+            "groupName": "NPM Package Management",
+            "variables": []
+        },
+        {
+            "name": "Install Specific Version",
+            "command": "npm install {package_name}@{version}",
+            "description": "Installs a specific version of a package",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package",
+                    "default": ""
+                },
+                {
+                    "name": "version",
+                    "description": "Version to install (e.g., 1.2.3, ^1.2.0)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Uninstall Package",
+            "command": "npm uninstall {package_name}",
+            "description": "Removes a package from dependencies",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Uninstall Global Package",
+            "command": "npm uninstall -g {package_name}",
+            "description": "Removes a globally installed package",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Installed Packages",
+            "command": "npm list",
+            "description": "Lists all installed packages",
+            "groupName": "NPM Package Management",
+            "variables": []
+        },
+        {
+            "name": "List Global Packages",
+            "command": "npm list -g --depth=0",
+            "description": "Lists globally installed packages",
+            "groupName": "NPM Package Management",
+            "variables": []
+        },
+        {
+            "name": "Search Packages",
+            "command": "npm search {search_term}",
+            "description": "Searches for packages in the npm registry",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "search_term",
+                    "description": "Search term for packages",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "View Package Info",
+            "command": "npm view {package_name}",
+            "description": "Shows information about a package",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Update Package",
+            "command": "npm update {package_name}",
+            "description": "Updates a package to the latest version",
+            "groupName": "NPM Package Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to update",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Update All Packages",
+            "command": "npm update",
+            "description": "Updates all packages to their latest versions",
+            "groupName": "NPM Package Management",
+            "variables": []
+        },
+        {
+            "name": "Check Outdated Packages",
+            "command": "npm outdated",
+            "description": "Shows packages that are outdated",
+            "groupName": "NPM Package Management",
+            "variables": []
+        },
+        {
+            "name": "Run Script",
+            "command": "npm run {script_name}",
+            "description": "Runs a script defined in package.json",
+            "groupName": "NPM Scripts and Execution",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the script to run",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Start Script",
+            "command": "npm start",
+            "description": "Runs the start script",
+            "groupName": "NPM Scripts and Execution",
+            "variables": []
+        },
+        {
+            "name": "Run Test Script",
+            "command": "npm test",
+            "description": "Runs the test script",
+            "groupName": "NPM Scripts and Execution",
+            "variables": []
+        },
+        {
+            "name": "Run Build Script",
+            "command": "npm run build",
+            "description": "Runs the build script",
+            "groupName": "NPM Scripts and Execution",
+            "variables": []
+        },
+        {
+            "name": "Run Script with Arguments",
+            "command": "npm run {script_name} -- {arguments}",
+            "description": "Runs a script with additional arguments",
+            "groupName": "NPM Scripts and Execution",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the script to run",
+                    "default": ""
+                },
+                {
+                    "name": "arguments",
+                    "description": "Additional arguments to pass",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Execute Node.js File",
+            "command": "node {file_name}",
+            "description": "Executes a Node.js file",
+            "groupName": "NPM Scripts and Execution",
+            "variables": [
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file to execute",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Execute Node.js File with Debug",
+            "command": "node --inspect {file_name}",
+            "description": "Executes a Node.js file with debugging enabled",
+            "groupName": "NPM Scripts and Execution",
+            "variables": [
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file to execute",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Execute Node.js File with Breakpoint",
+            "command": "node --inspect-brk {file_name}",
+            "description": "Executes a Node.js file with debugging and breakpoint",
+            "groupName": "NPM Scripts and Execution",
+            "variables": [
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file to execute",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Initialize New Package",
+            "command": "npm init",
+            "description": "Creates a new package.json file",
+            "groupName": "NPM Scripts and Execution",
+            "variables": []
+        },
+        {
+            "name": "Initialize Package with Defaults",
+            "command": "npm init -y",
+            "description": "Creates a new package.json with default values",
+            "groupName": "NPM Scripts and Execution",
+            "variables": []
+        },
+        {
+            "name": "Publish Package",
+            "command": "npm publish",
+            "description": "Publishes the current package to the registry",
+            "groupName": "NPM Registry Management",
+            "variables": []
+        },
+        {
+            "name": "Publish Package to Specific Registry",
+            "command": "npm publish --registry {registry_url}",
+            "description": "Publishes the package to a specific registry",
+            "groupName": "NPM Registry Management",
+            "variables": [
+                {
+                    "name": "registry_url",
+                    "description": "URL of the registry",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Unpublish Package",
+            "command": "npm unpublish {package_name}@{version}",
+            "description": "Unpublishes a specific version of a package",
+            "groupName": "NPM Registry Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package",
+                    "default": ""
+                },
+                {
+                    "name": "version",
+                    "description": "Version to unpublish",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Login to Registry",
+            "command": "npm login",
+            "description": "Logs into the npm registry",
+            "groupName": "NPM Registry Management",
+            "variables": []
+        },
+        {
+            "name": "Logout from Registry",
+            "command": "npm logout",
+            "description": "Logs out from the npm registry",
+            "groupName": "NPM Registry Management",
+            "variables": []
+        },
+        {
+            "name": "Who Am I",
+            "command": "npm whoami",
+            "description": "Shows the current logged-in user",
+            "groupName": "NPM Registry Management",
+            "variables": []
+        },
+        {
+            "name": "Set Registry",
+            "command": "npm config set registry {registry_url}",
+            "description": "Sets the npm registry URL",
+            "groupName": "NPM Registry Management",
+            "variables": [
+                {
+                    "name": "registry_url",
+                    "description": "URL of the registry",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get Registry",
+            "command": "npm config get registry",
+            "description": "Shows the current registry URL",
+            "groupName": "NPM Registry Management",
+            "variables": []
+        },
+        {
+            "name": "Kill Node Process",
+            "command": "killall node",
+            "description": "Kills all running Node.js processes",
+            "groupName": "Node.js Process Management",
+            "variables": []
+        },
+        {
+            "name": "Find Node Process",
+            "command": "ps aux | grep node",
+            "description": "Finds running Node.js processes",
+            "groupName": "Node.js Process Management",
+            "variables": []
+        },
+        {
+            "name": "Kill Specific Node Process",
+            "command": "kill -9 {pid}",
+            "description": "Kills a specific Node.js process by PID",
+            "groupName": "Node.js Process Management",
+            "variables": [
+                {
+                    "name": "pid",
+                    "description": "Process ID to kill",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Node with Memory Limit",
+            "command": "node --max-old-space-size={memory_size} {file_name}",
+            "description": "Runs Node.js with a specific memory limit",
+            "groupName": "Node.js Process Management",
+            "variables": [
+                {
+                    "name": "memory_size",
+                    "description": "Memory size in MB",
+                    "default": "4096"
+                },
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Profile Node Application",
+            "command": "node --prof {file_name}",
+            "description": "Profiles a Node.js application",
+            "groupName": "Node.js Process Management",
+            "variables": [
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install Nodemon",
+            "command": "npm install -g nodemon",
+            "description": "Installs nodemon globally for auto-restarting during development",
+            "groupName": "Node.js Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Run with Nodemon",
+            "command": "nodemon {file_name}",
+            "description": "Runs a Node.js file with nodemon for auto-restart",
+            "groupName": "Node.js Development Tools",
+            "variables": [
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install PM2",
+            "command": "npm install -g pm2",
+            "description": "Installs PM2 process manager globally",
+            "groupName": "Node.js Development Tools",
+            "variables": []
+        },
+        {
+            "name": "Start with PM2",
+            "command": "pm2 start {file_name}",
+            "description": "Starts a Node.js application with PM2",
+            "groupName": "Node.js Development Tools",
+            "variables": [
+                {
+                    "name": "file_name",
+                    "description": "Name of the Node.js file",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "PM2 Status",
+            "command": "pm2 status",
+            "description": "Shows status of PM2 managed processes",
+            "groupName": "Node.js Development Tools",
+            "variables": []
+        },
+        {
+            "name": "PM2 Stop",
+            "command": "pm2 stop {app_name}",
+            "description": "Stops a PM2 managed application",
+            "groupName": "Node.js Development Tools",
+            "variables": [
+                {
+                    "name": "app_name",
+                    "description": "Name of the PM2 application",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "PM2 Restart",
+            "command": "pm2 restart {app_name}",
+            "description": "Restarts a PM2 managed application",
+            "groupName": "Node.js Development Tools",
+            "variables": [
+                {
+                    "name": "app_name",
+                    "description": "Name of the PM2 application",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "PM2 Logs",
+            "command": "pm2 logs {app_name}",
+            "description": "Shows logs for a PM2 managed application",
+            "groupName": "Node.js Development Tools",
+            "variables": [
+                {
+                    "name": "app_name",
+                    "description": "Name of the PM2 application",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "PM2 Delete",
+            "command": "pm2 delete {app_name}",
+            "description": "Deletes a PM2 managed application",
+            "groupName": "Node.js Development Tools",
+            "variables": [
+                {
+                    "name": "app_name",
+                    "description": "Name of the PM2 application",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set NPM Configuration",
+            "command": "npm config set {key} {value}",
+            "description": "Sets an npm configuration value",
+            "groupName": "NPM Configuration",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Configuration key",
+                    "default": ""
+                },
+                {
+                    "name": "value",
+                    "description": "Configuration value",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Get NPM Configuration",
+            "command": "npm config get {key}",
+            "description": "Gets an npm configuration value",
+            "groupName": "NPM Configuration",
+            "variables": [
+                {
+                    "name": "key",
+                    "description": "Configuration key",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List All NPM Configuration",
+            "command": "npm config list",
+            "description": "Lists all npm configuration settings",
+            "groupName": "NPM Configuration",
+            "variables": []
+        },
+        {
+            "name": "Set NPM Proxy",
+            "command": "npm config set proxy {proxy_url}",
+            "description": "Sets npm proxy configuration",
+            "groupName": "NPM Configuration",
+            "variables": [
+                {
+                    "name": "proxy_url",
+                    "description": "Proxy URL",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Set NPM HTTPS Proxy",
+            "command": "npm config set https-proxy {proxy_url}",
+            "description": "Sets npm HTTPS proxy configuration",
+            "groupName": "NPM Configuration",
+            "variables": [
+                {
+                    "name": "proxy_url",
+                    "description": "HTTPS proxy URL",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Audit Package Vulnerabilities",
+            "command": "npm audit",
+            "description": "Audits packages for security vulnerabilities",
+            "groupName": "NPM Security and Auditing",
+            "variables": []
+        },
+        {
+            "name": "Fix Package Vulnerabilities",
+            "command": "npm audit fix",
+            "description": "Fixes security vulnerabilities automatically",
+            "groupName": "NPM Security and Auditing",
+            "variables": []
+        },
+        {
+            "name": "Force Fix Package Vulnerabilities",
+            "command": "npm audit fix --force",
+            "description": "Force fixes security vulnerabilities",
+            "groupName": "NPM Security and Auditing",
+            "variables": []
+        },
+        {
+            "name": "Audit Package Vulnerabilities (JSON)",
+            "command": "npm audit --json",
+            "description": "Audits packages and outputs results in JSON format",
+            "groupName": "NPM Security and Auditing",
+            "variables": []
+        },
+        {
+            "name": "Create Workspace",
+            "command": "npm init -w {workspace_name}",
+            "description": "Creates a new npm workspace",
+            "groupName": "NPM Workspace Management",
+            "variables": [
+                {
+                    "name": "workspace_name",
+                    "description": "Name of the workspace",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Install in Workspace",
+            "command": "npm install {package_name} -w {workspace_name}",
+            "description": "Installs a package in a specific workspace",
+            "groupName": "NPM Workspace Management",
+            "variables": [
+                {
+                    "name": "package_name",
+                    "description": "Name of the package to install",
+                    "default": ""
+                },
+                {
+                    "name": "workspace_name",
+                    "description": "Name of the workspace",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Script in Workspace",
+            "command": "npm run {script_name} -w {workspace_name}",
+            "description": "Runs a script in a specific workspace",
+            "groupName": "NPM Workspace Management",
+            "variables": [
+                {
+                    "name": "script_name",
+                    "description": "Name of the script to run",
+                    "default": ""
+                },
+                {
+                    "name": "workspace_name",
+                    "description": "Name of the workspace",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Workspaces",
+            "command": "npm ls --workspaces",
+            "description": "Lists all workspaces and their dependencies",
+            "groupName": "NPM Workspace Management",
+            "variables": []
+        }
+    ]
+}

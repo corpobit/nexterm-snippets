@@ -1,0 +1,729 @@
+{
+    "version": 1,
+    "groups": [
+        {
+            "name": "Docker Container Management",
+            "description": "Commands for managing Docker containers lifecycle"
+        },
+        {
+            "name": "Docker Image Management",
+            "description": "Commands for building, managing, and distributing Docker images"
+        },
+        {
+            "name": "Docker Network Management",
+            "description": "Commands for managing Docker networks"
+        },
+        {
+            "name": "Docker Volume Management",
+            "description": "Commands for managing Docker volumes and data persistence"
+        },
+        {
+            "name": "Docker Compose",
+            "description": "Commands for managing multi-container applications with Docker Compose"
+        },
+        {
+            "name": "Docker System Management",
+            "description": "Commands for system-wide Docker operations and cleanup"
+        },
+        {
+            "name": "Docker Registry Operations",
+            "description": "Commands for working with Docker registries"
+        },
+        {
+            "name": "Docker Debugging and Inspection",
+            "description": "Commands for debugging and inspecting Docker containers and images"
+        }
+    ],
+    "snippets": [
+        {
+            "name": "Run Container",
+            "command": "docker run -d --name {container_name} {image_name}",
+            "description": "Runs a container in detached mode with a custom name",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name for the container",
+                    "default": ""
+                },
+                {
+                    "name": "image_name",
+                    "description": "Docker image to run",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Container with Port Mapping",
+            "command": "docker run -d -p {host_port}:{container_port} --name {container_name} {image_name}",
+            "description": "Runs a container with port mapping",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "host_port",
+                    "description": "Host port to map",
+                    "default": "8080"
+                },
+                {
+                    "name": "container_port",
+                    "description": "Container port to map",
+                    "default": "80"
+                },
+                {
+                    "name": "container_name",
+                    "description": "Name for the container",
+                    "default": ""
+                },
+                {
+                    "name": "image_name",
+                    "description": "Docker image to run",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Container with Volume Mount",
+            "command": "docker run -d -v {host_path}:{container_path} --name {container_name} {image_name}",
+            "description": "Runs a container with volume mounting",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "host_path",
+                    "description": "Host directory path",
+                    "default": ""
+                },
+                {
+                    "name": "container_path",
+                    "description": "Container directory path",
+                    "default": ""
+                },
+                {
+                    "name": "container_name",
+                    "description": "Name for the container",
+                    "default": ""
+                },
+                {
+                    "name": "image_name",
+                    "description": "Docker image to run",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Interactive Container",
+            "command": "docker run -it --name {container_name} {image_name} {command}",
+            "description": "Runs a container interactively with a shell",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name for the container",
+                    "default": ""
+                },
+                {
+                    "name": "image_name",
+                    "description": "Docker image to run",
+                    "default": ""
+                },
+                {
+                    "name": "command",
+                    "description": "Command to execute (e.g., /bin/bash)",
+                    "default": "/bin/bash"
+                }
+            ]
+        },
+        {
+            "name": "Start Container",
+            "command": "docker start {container_name}",
+            "description": "Starts a stopped container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Stop Container",
+            "command": "docker stop {container_name}",
+            "description": "Stops a running container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Restart Container",
+            "command": "docker restart {container_name}",
+            "description": "Restarts a container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove Container",
+            "command": "docker rm {container_name}",
+            "description": "Removes a container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Force Remove Container",
+            "command": "docker rm -f {container_name}",
+            "description": "Forcefully removes a running container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Running Containers",
+            "command": "docker ps",
+            "description": "Lists all running containers",
+            "groupName": "Docker Container Management",
+            "variables": []
+        },
+        {
+            "name": "List All Containers",
+            "command": "docker ps -a",
+            "description": "Lists all containers (running and stopped)",
+            "groupName": "Docker Container Management",
+            "variables": []
+        },
+        {
+            "name": "Execute Command in Container",
+            "command": "docker exec -it {container_name} {command}",
+            "description": "Executes a command in a running container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                },
+                {
+                    "name": "command",
+                    "description": "Command to execute",
+                    "default": "/bin/bash"
+                }
+            ]
+        },
+        {
+            "name": "View Container Logs",
+            "command": "docker logs {container_name}",
+            "description": "Shows logs from a container",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Follow Container Logs",
+            "command": "docker logs -f {container_name}",
+            "description": "Follows logs from a container in real-time",
+            "groupName": "Docker Container Management",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Build Docker Image",
+            "command": "docker build -t {image_name}:{tag} {build_context}",
+            "description": "Builds a Docker image from a Dockerfile",
+            "groupName": "Docker Image Management",
+            "variables": [
+                {
+                    "name": "image_name",
+                    "description": "Name for the image",
+                    "default": ""
+                },
+                {
+                    "name": "tag",
+                    "description": "Tag for the image",
+                    "default": "latest"
+                },
+                {
+                    "name": "build_context",
+                    "description": "Build context path (usually .)",
+                    "default": "."
+                }
+            ]
+        },
+        {
+            "name": "List Docker Images",
+            "command": "docker images",
+            "description": "Lists all Docker images",
+            "groupName": "Docker Image Management",
+            "variables": []
+        },
+        {
+            "name": "Remove Docker Image",
+            "command": "docker rmi {image_name}:{tag}",
+            "description": "Removes a Docker image",
+            "groupName": "Docker Image Management",
+            "variables": [
+                {
+                    "name": "image_name",
+                    "description": "Name of the image",
+                    "default": ""
+                },
+                {
+                    "name": "tag",
+                    "description": "Tag of the image",
+                    "default": "latest"
+                }
+            ]
+        },
+        {
+            "name": "Pull Docker Image",
+            "command": "docker pull {image_name}:{tag}",
+            "description": "Pulls an image from a registry",
+            "groupName": "Docker Image Management",
+            "variables": [
+                {
+                    "name": "image_name",
+                    "description": "Name of the image to pull",
+                    "default": ""
+                },
+                {
+                    "name": "tag",
+                    "description": "Tag of the image",
+                    "default": "latest"
+                }
+            ]
+        },
+        {
+            "name": "Push Docker Image",
+            "command": "docker push {image_name}:{tag}",
+            "description": "Pushes an image to a registry",
+            "groupName": "Docker Image Management",
+            "variables": [
+                {
+                    "name": "image_name",
+                    "description": "Name of the image to push",
+                    "default": ""
+                },
+                {
+                    "name": "tag",
+                    "description": "Tag of the image",
+                    "default": "latest"
+                }
+            ]
+        },
+        {
+            "name": "Tag Docker Image",
+            "command": "docker tag {source_image}:{source_tag} {target_image}:{target_tag}",
+            "description": "Tags a Docker image",
+            "groupName": "Docker Image Management",
+            "variables": [
+                {
+                    "name": "source_image",
+                    "description": "Source image name",
+                    "default": ""
+                },
+                {
+                    "name": "source_tag",
+                    "description": "Source image tag",
+                    "default": "latest"
+                },
+                {
+                    "name": "target_image",
+                    "description": "Target image name",
+                    "default": ""
+                },
+                {
+                    "name": "target_tag",
+                    "description": "Target image tag",
+                    "default": "latest"
+                }
+            ]
+        },
+        {
+            "name": "Inspect Docker Image",
+            "command": "docker inspect {image_name}:{tag}",
+            "description": "Shows detailed information about an image",
+            "groupName": "Docker Image Management",
+            "variables": [
+                {
+                    "name": "image_name",
+                    "description": "Name of the image",
+                    "default": ""
+                },
+                {
+                    "name": "tag",
+                    "description": "Tag of the image",
+                    "default": "latest"
+                }
+            ]
+        },
+        {
+            "name": "List Docker Networks",
+            "command": "docker network ls",
+            "description": "Lists all Docker networks",
+            "groupName": "Docker Network Management",
+            "variables": []
+        },
+        {
+            "name": "Create Docker Network",
+            "command": "docker network create {network_name}",
+            "description": "Creates a new Docker network",
+            "groupName": "Docker Network Management",
+            "variables": [
+                {
+                    "name": "network_name",
+                    "description": "Name of the network to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove Docker Network",
+            "command": "docker network rm {network_name}",
+            "description": "Removes a Docker network",
+            "groupName": "Docker Network Management",
+            "variables": [
+                {
+                    "name": "network_name",
+                    "description": "Name of the network to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Connect Container to Network",
+            "command": "docker network connect {network_name} {container_name}",
+            "description": "Connects a container to a network",
+            "groupName": "Docker Network Management",
+            "variables": [
+                {
+                    "name": "network_name",
+                    "description": "Name of the network",
+                    "default": ""
+                },
+                {
+                    "name": "container_name",
+                    "description": "Name of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Disconnect Container from Network",
+            "command": "docker network disconnect {network_name} {container_name}",
+            "description": "Disconnects a container from a network",
+            "groupName": "Docker Network Management",
+            "variables": [
+                {
+                    "name": "network_name",
+                    "description": "Name of the network",
+                    "default": ""
+                },
+                {
+                    "name": "container_name",
+                    "description": "Name of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "List Docker Volumes",
+            "command": "docker volume ls",
+            "description": "Lists all Docker volumes",
+            "groupName": "Docker Volume Management",
+            "variables": []
+        },
+        {
+            "name": "Create Docker Volume",
+            "command": "docker volume create {volume_name}",
+            "description": "Creates a new Docker volume",
+            "groupName": "Docker Volume Management",
+            "variables": [
+                {
+                    "name": "volume_name",
+                    "description": "Name of the volume to create",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Remove Docker Volume",
+            "command": "docker volume rm {volume_name}",
+            "description": "Removes a Docker volume",
+            "groupName": "Docker Volume Management",
+            "variables": [
+                {
+                    "name": "volume_name",
+                    "description": "Name of the volume to remove",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Inspect Docker Volume",
+            "command": "docker volume inspect {volume_name}",
+            "description": "Shows detailed information about a volume",
+            "groupName": "Docker Volume Management",
+            "variables": [
+                {
+                    "name": "volume_name",
+                    "description": "Name of the volume",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Run Container with Named Volume",
+            "command": "docker run -d -v {volume_name}:{container_path} --name {container_name} {image_name}",
+            "description": "Runs a container with a named volume",
+            "groupName": "Docker Volume Management",
+            "variables": [
+                {
+                    "name": "volume_name",
+                    "description": "Name of the Docker volume",
+                    "default": ""
+                },
+                {
+                    "name": "container_path",
+                    "description": "Path in the container",
+                    "default": ""
+                },
+                {
+                    "name": "container_name",
+                    "description": "Name for the container",
+                    "default": ""
+                },
+                {
+                    "name": "image_name",
+                    "description": "Docker image to run",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Docker Compose Up",
+            "command": "docker-compose up -d",
+            "description": "Starts services defined in docker-compose.yml in detached mode",
+            "groupName": "Docker Compose",
+            "variables": []
+        },
+        {
+            "name": "Docker Compose Down",
+            "command": "docker-compose down",
+            "description": "Stops and removes containers, networks, and volumes",
+            "groupName": "Docker Compose",
+            "variables": []
+        },
+        {
+            "name": "Docker Compose Build",
+            "command": "docker-compose build",
+            "description": "Builds or rebuilds services",
+            "groupName": "Docker Compose",
+            "variables": []
+        },
+        {
+            "name": "Docker Compose Logs",
+            "command": "docker-compose logs {service_name}",
+            "description": "Shows logs for services",
+            "groupName": "Docker Compose",
+            "variables": [
+                {
+                    "name": "service_name",
+                    "description": "Name of the service (optional)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Docker Compose Restart",
+            "command": "docker-compose restart {service_name}",
+            "description": "Restarts services",
+            "groupName": "Docker Compose",
+            "variables": [
+                {
+                    "name": "service_name",
+                    "description": "Name of the service (optional)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Docker Compose Scale",
+            "command": "docker-compose up -d --scale {service_name}={replicas}",
+            "description": "Scales services to the specified number of replicas",
+            "groupName": "Docker Compose",
+            "variables": [
+                {
+                    "name": "service_name",
+                    "description": "Name of the service to scale",
+                    "default": ""
+                },
+                {
+                    "name": "replicas",
+                    "description": "Number of replicas",
+                    "default": "2"
+                }
+            ]
+        },
+        {
+            "name": "Docker System Prune",
+            "command": "docker system prune -a",
+            "description": "Removes all unused containers, networks, images, and build cache",
+            "groupName": "Docker System Management",
+            "variables": []
+        },
+        {
+            "name": "Docker System Info",
+            "command": "docker system info",
+            "description": "Shows Docker system information",
+            "groupName": "Docker System Management",
+            "variables": []
+        },
+        {
+            "name": "Docker System DF",
+            "command": "docker system df",
+            "description": "Shows Docker disk usage",
+            "groupName": "Docker System Management",
+            "variables": []
+        },
+        {
+            "name": "Docker Login",
+            "command": "docker login {registry}",
+            "description": "Logs into a Docker registry",
+            "groupName": "Docker Registry Operations",
+            "variables": [
+                {
+                    "name": "registry",
+                    "description": "Registry URL (e.g., docker.io)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Docker Logout",
+            "command": "docker logout {registry}",
+            "description": "Logs out from a Docker registry",
+            "groupName": "Docker Registry Operations",
+            "variables": [
+                {
+                    "name": "registry",
+                    "description": "Registry URL (e.g., docker.io)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Inspect Container",
+            "command": "docker inspect {container_name}",
+            "description": "Shows detailed information about a container",
+            "groupName": "Docker Debugging and Inspection",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Container Stats",
+            "command": "docker stats {container_name}",
+            "description": "Shows real-time resource usage statistics",
+            "groupName": "Docker Debugging and Inspection",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container (optional)",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Container Top",
+            "command": "docker top {container_name}",
+            "description": "Shows running processes in a container",
+            "groupName": "Docker Debugging and Inspection",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Copy Files to Container",
+            "command": "docker cp {local_path} {container_name}:{container_path}",
+            "description": "Copies files from host to container",
+            "groupName": "Docker Debugging and Inspection",
+            "variables": [
+                {
+                    "name": "local_path",
+                    "description": "Local file or directory path",
+                    "default": ""
+                },
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                },
+                {
+                    "name": "container_path",
+                    "description": "Path in the container",
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "name": "Copy Files from Container",
+            "command": "docker cp {container_name}:{container_path} {local_path}",
+            "description": "Copies files from container to host",
+            "groupName": "Docker Debugging and Inspection",
+            "variables": [
+                {
+                    "name": "container_name",
+                    "description": "Name or ID of the container",
+                    "default": ""
+                },
+                {
+                    "name": "container_path",
+                    "description": "Path in the container",
+                    "default": ""
+                },
+                {
+                    "name": "local_path",
+                    "description": "Local file or directory path",
+                    "default": ""
+                }
+            ]
+        }
+    ]
+}
